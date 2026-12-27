@@ -291,3 +291,16 @@ export type ClaimId = keyof typeof CLAIMS;
 
 /** Whether a claim may be shown in this build. */
 export const shown = (id: ClaimId) => import.meta.env.VITE_SITE_MODE !== "production" || (CLAIMS[id].status as string) === "approved";
+
+/**
+ * Measured figures. None may be published at the moment (SPEC 4, Figures): the earlier ones are withdrawn.
+ * A figure appears, with its conditions right beside it, once all fields are filled and it is approved.
+ */
+export interface Figure {
+  id: string; value: Text; what: Text; conditions: Text;
+  sampleSize: number; measuredOn: string; release: string;
+  status: "approved" | "needs-signoff";
+}
+export const FIGURES: Figure[] = [];
+export const publishable = (f: Figure) =>
+  f.status === "approved" && f.sampleSize > 0 && /^\d{4}-\d{2}-\d{2}$/.test(f.measuredOn) && [f.release, f.value.en, f.value.de, f.what.en, f.what.de, f.conditions.en, f.conditions.de].every(v => v.trim() !== "");

@@ -12,6 +12,7 @@ export function DataMap({ lang }: { lang: Lang }) {
           <li className="map-tablet">{p.tablet}<small>{p.sound}</small></li>
           <li className="map-site">{p.site}</li>
           <li className="map-ai">{p.ai}<small>{p.soundText}</small></li>
+          <li className="map-signin">{p.signin}<small>{p.accounts}</small></li>
           <li className="map-storage">{p.storage}</li>
           <li className="map-system">{p.system}<small>{p.signed}</small></li>
         </ul>

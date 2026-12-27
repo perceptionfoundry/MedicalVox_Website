@@ -4,11 +4,13 @@ export interface Page {
   id: string;
   path: Text;
   title: Text;
+  /** Title and description also appear in search results and shared links, so they need the same sign-off as claims.ts. */
   description: Text;
+  status: "approved" | "needs-signoff";
 }
 
-const page = (id: string, path: [string, string], title: [string, string], description: [string, string]): Page => ({
-  id,
+const page = (id: string, path: [string, string], title: [string, string], description: [string, string], status: Page["status"] = "needs-signoff"): Page => ({
+  id, status,
   path: { en: `/en/${path[0]}`, de: `/de/${path[1]}` },
   title: { en: title[0], de: title[1] },
   description: { en: description[0], de: description[1] },

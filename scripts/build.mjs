@@ -21,15 +21,21 @@ const manifest = JSON.parse(await readFile(`${root}/dist/manifest.json`, "utf8")
 await rm(`${root}/dist/manifest.json`);
 const entry = manifest["src/client.tsx"];
 const font = Object.values(manifest).map(f => f.file).concat(entry.assets ?? []).find(f => f.endsWith(".woff2"));
-const { site } = await import(pathToFileURL(`${root}/.build/render.mjs`).href + `?${Date.now()}`);
+const { site, security, PAGES } = await import(pathToFileURL(`${root}/.build/render.mjs`).href + `?${Date.now()}`);
 const files = site(settings, { css: entry.css.map(f => `/${f}`), js: `/${entry.file}`, font: `/${font}` });
 
+if (mode === "production") {
+  const open = PAGES.filter(p => p.status !== "approved" && files.some(f => `/${f.file}`.replace(/(index)?\.html$/, "") === p.path.en)).map(p => p.id);
+  if (open.length) { console.error(`title and description are not approved: ${open.join(", ")}`); process.exit(1); }
+}
 for (const { file, html } of files) {
   const gap = mode === "production" && html.match(/<(h[1-6]|p|li|a|q)(\s[^>]*)?><\/\1>/);
   if (gap) { console.error(`${file}: a statement is not approved, so this part would be empty: ${gap[0]}`); process.exit(1); }
   await mkdir(dirname(`${root}/dist/${file}`), { recursive: true });
   await writeFile(`${root}/dist/${file}`, html);
 }
+const contact = security(settings, new Date());
+if (contact) { await mkdir(`${root}/dist/.well-known`, { recursive: true }); await writeFile(`${root}/dist/.well-known/security.txt`, contact); }
 await cp(`${root}/src/styles/tokens.css`, `${root}/dist/tokens.css`);
 const urls = files.filter(f => !f.file.endsWith("404.html")).map(f => "/" + f.file.replace(/(^|\/)index\.html$/, "$1").replace(/\.html$/, ""));
 await writeFile(`${root}/dist/sitemap.xml`, `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(u => `<url><loc>${settings.origin}${u}</loc></url>`).join("\n")}\n</urlset>\n`);

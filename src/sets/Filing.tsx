@@ -4,7 +4,7 @@ import { WORDS } from "../content/visit-words";
 import { NOTE, SPOKEN } from "../content/visit";
 
 /** The same condition as in index.css: only then the stage stands still while the reader scrolls. */
-const MOVES = "(min-width: 861px) and (min-height: 680px) and (prefers-reduced-motion: no-preference)";
+const MOVES = "(min-width: 53.8125em) and (min-height: 42.5em) and (prefers-reduced-motion: no-preference)";
 const between = (p: number, from: number, to: number) => Math.min(1, Math.max(0, (p - from) / (to - from)));
 const smooth = (t: number) => t * t * (3 - 2 * t);
 

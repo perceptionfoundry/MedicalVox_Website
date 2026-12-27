@@ -15,7 +15,9 @@ function Form({ lang, name, fields }: { lang: Lang; name: "demo" | "contact"; fi
 
   useEffect(() => {
     began.current = Date.now(); setLive(true);
-    const topic = new URLSearchParams(location.search).get("topic") ?? "", choice = form.current?.elements.namedItem("topic");
+    const asked = new URLSearchParams(location.search), subject = form.current?.elements.namedItem("subject");
+    if (asked.get("about") === "partners" && subject instanceof HTMLInputElement && !subject.value) subject.value = ui.partners;
+    const topic = asked.get("topic") ?? "", choice = form.current?.elements.namedItem("topic");
     if (choice instanceof HTMLSelectElement && [...choice.options].some(o => o.value === topic)) choice.value = topic;
   }, []);
   useEffect(() => {

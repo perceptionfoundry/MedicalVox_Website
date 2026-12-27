@@ -6,6 +6,7 @@ import { UI } from "../content/ui";
 import { NOTE, SPOKEN } from "../content/visit";
 import { WORDS } from "../content/visit-words";
 import { DataMap } from "./DataMap";
+import { Figures } from "./Figures";
 import { Island } from "./Island";
 import { Say } from "./Say";
 
@@ -141,6 +142,7 @@ function State({ lang }: Props) {
   return (
     <section className="state"><div className="wrap">
       <Head title="state-title" lang={lang} />
+      <Figures lang={lang} />
       <div className="state-tested"><h3>{ui.tested}</h3>{list(["state-test-1", "state-test-2", "state-test-3"])}<p><a href={link("testing", lang)}>{ui.testing}</a></p></div>
       <div className="state-open"><h3>{ui.open}</h3>{list(["state-open-1", "state-open-2", "state-open-3"])}<p><a href={link("patient-data", lang)}>{ui.table}</a></p></div>
     </div></section>

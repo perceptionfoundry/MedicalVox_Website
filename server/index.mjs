@@ -1,5 +1,6 @@
 // Serves dist/ with the security headers. No packages, no cookies, no log of who visits.
 import { createServer } from "node:http";
+import { realpathSync } from "node:fs";
 import { readFile } from "node:fs/promises";
 import { extname, resolve, sep } from "node:path";
 import { brotliCompressSync, constants } from "node:zlib";
@@ -79,7 +80,8 @@ export const server = createServer(async (request, response) => {
   } catch { if (!response.headersSent) send(500, {}); else response.end(); }
 });
 
-if (import.meta.main) {
+if (process.argv[1] && realpathSync(process.argv[1]) === import.meta.filename) {
   const host = process.env.HOST ?? "127.0.0.1", port = Number(process.env.PORT ?? 4320);
   server.listen(port, host, () => console.log(`http://${host}:${port}`));
+  for (const signal of ["SIGTERM", "SIGINT"]) process.once(signal, () => { server.close(() => process.exit(0)); server.closeIdleConnections(); });
 }

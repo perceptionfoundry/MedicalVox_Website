@@ -1,5 +1,6 @@
 import type { ComponentType, ReactNode } from "react";
 import { DataMap } from "./components/DataMap";
+import { Figures } from "./components/Figures";
 import { Island } from "./components/Island";
 import { Say } from "./components/Say";
 import type { ClaimId } from "./content/claims";
@@ -129,14 +130,14 @@ function Testing({ lang }: BodyProps) {
       <Top lang={lang} title="t-title" lead="t-lead" />
       <section className="band"><div className="wrap"><h2>{t("What we test", "Was wir prüfen")}</h2><dl className="tests">{([1, 2, 3, 4] as const).map(n => <div key={n}><dt><Say id={`t-${n}-t`} lang={lang} /></dt><dd><Say id={`t-${n}-x`} lang={lang} /></dd></div>)}</dl></div></section>
       <section><div className="wrap two"><h2>{t("What has not been tested yet", "Was noch nicht geprüft ist")}</h2><div><List lang={lang} ids={["t-no-1", "t-no-2", "t-no-3"]} className="lines open" /><p><a href={`${link("patient-data", lang)}#status`}>{t("Where we are today", "Wo wir heute stehen")}</a></p></div></div></section>
-      <section className="band"><div className="wrap two"><h2>{t("Figures", "Zahlen")}</h2><p className="lead"><Say id="t-fig" lang={lang} /></p></div></section>
+      <section className="band"><div className="wrap two"><h2>{t("Figures", "Zahlen")}</h2><div><p className="lead"><Say id="t-fig" lang={lang} /></p><Figures lang={lang} /></div></div></section>
       <Next lang={lang} topic="clinicians" />
     </>
   );
 }
 
 function Partners({ lang }: BodyProps) {
-  const t = words(lang), ask = `${link("demo", lang)}?topic=partners`;
+  const t = words(lang), ask = `${link("contact", lang)}?about=partners#write`;
   return (
     <>
       <Top lang={lang} title="r-title"><p className="callout"><Say id="r-lead" lang={lang} /></p></Top>

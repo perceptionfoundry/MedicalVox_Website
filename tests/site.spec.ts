@@ -32,14 +32,14 @@ for (const { id, lang, path } of all) {
   });
 }
 
-test("the hero works with the keyboard and says what it shows", async ({ page }) => {
+test("the hero works with the keyboard and says what it shows", async ({ page, browserName }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/en/");
   const line = page.getByRole("button", { name: "Lungs clear on both sides." });
   const path = page.locator(".trace-thread path").first();
   const before = await path.getAttribute("d");
   await page.getByRole("button", { name: "No chest pain.", exact: true }).focus();
-  await page.keyboard.press("Tab");
+  await page.keyboard.press(browserName === "webkit" ? "Alt+Tab" : "Tab"); // Safari reaches buttons with the Option key
   await expect(line).toBeFocused();
   await page.keyboard.press("Enter");
   await expect(line).toHaveAttribute("aria-pressed", "true");
