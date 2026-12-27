@@ -13,12 +13,12 @@
 Then, in any order:
 
 - New measurements on the release set-up, before any figure is published: time to the draft, delay of the live text, speaker, translation and noise, each with sample size and date
-- Whether a German record from Arabic, Urdu or Hindi is planned. It would matter for German hospitals; today the site must not suggest it
+- Whether a German record from Arabic or Urdu is planned. It would matter for German hospitals; today the site must not suggest it
 - Contract wording about the end of a licence, before reason 6 is shown
 - Hardware requirements for the Integration page
 - Team names, roles, photos and each person's consent
 - Confirmation that the product itself shows the "AI draft" label, as the demo does
-- Native-speaker review of the German, Arabic, Urdu and Hindi text
+- Native-speaker review of the German, Arabic and Urdu text
 - Optional: tablet screenshots with fictional patients, and a role-played demo recording with the speakers' consent
 - For the legal pages: a lawyer's wording for the legal basis, retention of requests and rights, and which logs the host keeps
 - Independent security review: the state, for the table on the patient data page

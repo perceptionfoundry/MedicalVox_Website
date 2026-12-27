@@ -91,9 +91,9 @@ These rules have no exceptions. MedicalVox is not certified yet, no hospital use
 |---|---|---|
 | German | German | Built |
 | English | English | Built |
-| Arabic, Urdu, Hindi | **English only.** Each line is translated and checked for changed numbers and lost negations; a line that fails is marked for the doctor. The original words are kept | Built |
+| Arabic, Urdu | **English only.** Each line is translated and checked for changed numbers and lost negations; a line that fails is marked for the doctor. The original words are kept | Built |
 
-**There is no German record from Arabic, Urdu or Hindi.** Never say or show one.
+**There is no German record from Arabic or Urdu.** Never say or show one. The engine also translates Hindi, but the site does not mention it (owner, 27 December 2026).
 
 **In the hospital**
 
@@ -185,7 +185,7 @@ One outside statistic is allowed: employed doctors in Germany report about three
 ```
 
 - The status table on the patient data page has to use some of these words to say what is **not** done yet. Wrap those cells in `data-claim-exempt="reason"`. The script skips them and prints each one, so a person can review the list.
-- A second check compares languages: no page may show a German record beside Arabic, Urdu or Hindi speech.
+- A second check compares languages: no page may show a German record beside Arabic or Urdu speech.
 
 ## 5. Pages
 
@@ -222,7 +222,7 @@ Also build a 404 page in both languages that links to the four main pages.
 | 5 | **Why MedicalVox** | "Six reasons hospitals can check for themselves." See the list below. | „Sechs Gründe, die Sie selbst prüfen können." |
 | 6 | **Into your hospital system** | "Signed here. Filed in your system." Today's visits come in, signed notes go out, through REST, FHIR (ISiK) or HL7 v2. If your system is down, notes wait and arrive later. | „Hier unterschrieben. In Ihrem System abgelegt." |
 | 7 | **Where it runs** | "It runs on infrastructure your hospital controls." No outside AI provider. Each hospital has its own database, keys and storage. | „Es läuft auf Infrastruktur unter der Kontrolle Ihres Krankenhauses." |
-| 8 | **Languages** | "One small word changes everything." English and German are written as spoken. Arabic, Urdu and Hindi become an English record, and every line is checked for lost negations. | „Ein kleines Wort ändert alles." Deutsch und Englisch werden dokumentiert, wie gesprochen. Aus Arabisch, Urdu und Hindi entsteht eine **englische** Dokumentation; jede Zeile wird auf verlorene Verneinungen geprüft. |
+| 8 | **Languages** | "One small word changes everything." English and German are written as spoken. Arabic and Urdu become an English record, and every line is checked for lost negations. | „Ein kleines Wort ändert alles." Deutsch und Englisch werden dokumentiert, wie gesprochen. Aus Arabisch und Urdu entsteht eine **englische** Dokumentation; jede Zeile wird auf verlorene Verneinungen geprüft. |
 | 9 | **What we tested, what is open** | "We say what is not finished." Three things we test, three things still open, linking to How we test and the status table. Approved figures join here later. | „Wir sagen, was noch nicht fertig ist." |
 | 10 | **Questions hospitals ask** | Eight real questions with short, direct answers: Where is the recording stored? Who can read a note? What happens if the AI is wrong? Does it replace our hospital system? Which systems can it connect to? What if the network, the AI server or our system fails? What happens to our records when the contract ends? What is not finished yet? | Same questions |
 | 11 | **Close** | "See it with a consultation of your own specialty." Book a demo. | „Sehen Sie es an einem Gespräch aus Ihrem Fachgebiet." |
@@ -343,7 +343,7 @@ Proportions: about 70% white and paper, 20% the two tints, 8% ink, 2% saturated 
 ### Type
 
 - **Atkinson Hyperlegible Next** (variable, OFL) for everything in Latin script. The Braille Institute designed it so that similar characters cannot be confused, which suits a product where a misread digit matters. Headlines at weight 640 with -0.028em tracking; body 400 at 17 px or more.
-- **IBM Plex Sans Arabic** for Arabic, **Noto Nastaliq Urdu** for Urdu, **Noto Sans Devanagari** for Hindi. Set `lang` and `dir` on every passage. Urdu needs a line height of about 2.3.
+- **IBM Plex Sans Arabic** for Arabic, **Noto Nastaliq Urdu** for Urdu. Set `lang` and `dir` on every passage. Urdu needs a line height of about 2.3.
 - Self-host all fonts from Fontsource. The full Urdu file is about 240 KB, so subset it to the sentences used. Preload only the Latin file.
 - Lines of 66 characters or fewer. Check every headline in German first, because it is longer.
 
@@ -379,7 +379,7 @@ Spend the effort on five set pieces and keep everything else still. Each one dem
 
 Tests and diagnosis stay empty: nobody spoke about them. If the reference has other lines, use its layout and these lines.
 
-Sentences for the language piece, all beside the English record line `No chest pain`: Arabic `لا يوجد ألم في الصدر`, Urdu `سینے میں درد نہیں ہے`, Hindi `सीने में दर्द नहीं है`. The German pair: `Keine Brustschmerzen` beside `Keine Brustschmerzen`.
+Sentences for the language piece, all beside the English record line `No chest pain`: Arabic `لا يوجد ألم في الصدر`, Urdu `سینے میں درد نہیں ہے`. The German pair: `Keine Brustschmerzen` beside `Keine Brustschmerzen`.
 
 Rules:
 
@@ -452,10 +452,10 @@ Create `docs/OWNER-INPUTS.md` from this list. The first three hold up the start,
 Then, in any order:
 
 - New measurements on the release set-up, before any figure is published: time to the draft, delay of the live text, speaker, translation and noise, each with sample size and date
-- Whether a German record from Arabic, Urdu or Hindi is planned. It would matter for German hospitals; today the site must not suggest it
+- Whether a German record from Arabic or Urdu is planned. It would matter for German hospitals; today the site must not suggest it
 - Contract wording about the end of a licence, before reason 6 is shown
 - Hardware requirements for the Integration page
 - Team names, roles, photos and each person's consent
 - Confirmation that the product itself shows the "AI draft" label, as the demo does
-- Native-speaker review of the German, Arabic, Urdu and Hindi text
+- Native-speaker review of the German, Arabic and Urdu text
 - Optional: tablet screenshots with fictional patients, and a role-played demo recording with the speakers' consent

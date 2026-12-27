@@ -201,7 +201,7 @@ for (const js of [true, false]) test.describe(js ? "languages" : "languages with
   test("only German speech has a German record", async ({ page }) => {
     for (const site of LANGS) {
       await page.goto(`/${site}/`);
-      for (const spoken of ["ar", "ur", "hi", "de"]) {
+      for (const spoken of ["ar", "ur", "de"]) {
         await page.locator(`.no input[value="${spoken}"]`).check();
         const pair = page.locator(".no-pair:visible");
         await expect(pair).toHaveCount(1);
@@ -232,4 +232,31 @@ test("a click that comes before a piece has loaded is not lost", async ({ page }
   await expect(piece).not.toHaveAttribute("data-live");
   release();
   await expect(piece.locator(".signing-log li")).toHaveText(["AI draft written", "Dr Weber accepted the wording"]);
+});
+
+test("the thread carries the spoken words into the record, beneath the words", async ({ page }) => {
+  const settled = () => page.evaluate(async () => { await Promise.all([...document.querySelectorAll(".no-stage *")].flatMap(e => e.getAnimations()).map(a => a.finished)); });
+  for (const width of [1440, 1000, 390, 320]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto("/en/");
+    await expect(page.locator(".no-stage")).toHaveAttribute("data-wait", "");
+    await page.locator(".no-stage").scrollIntoViewIfNeeded(); await page.locator(".no-stage").evaluate(e => e.scrollIntoView({ block: "center" }));
+    await expect(page.locator(".no-stage")).not.toHaveAttribute("data-wait");
+    for (const spoken of ["ur", "ar", "de"]) {
+      await page.locator(`.no input[value="${spoken}"]`).check();
+      const pair = page.locator(".no-pair:visible");
+      expect(await pair.locator(".no-record .no-words").evaluate(e => e.getAnimations().length), "it plays").toBe(1);
+      await settled();
+      const at = await pair.evaluate(e => {
+        const box = (s: string) => (e.querySelector(s) as Element).getBoundingClientRect(), t = box(".no-thread");
+        const text = [...e.querySelectorAll("p")].map(p => { const r = document.createRange(); r.selectNodeContents(p); return r.getBoundingClientRect(); });
+        return { hits: text.filter(r => r.left < t.right && r.right > t.left && r.top < t.bottom && r.bottom > t.top).length, size: Math.max(t.width, t.height), from: box(".no-spoken"), to: box(".no-record"), t };
+      });
+      expect(at.hits, `${width} ${spoken}`).toBe(0);
+      expect(at.size, `${width} ${spoken}`).toBeGreaterThan(30);
+      expect(at.t.top).toBeLessThan(at.from.bottom); expect(at.t.right).toBeGreaterThan(at.to.left); expect(at.t.bottom).toBeGreaterThan(at.to.top);
+    }
+  }
+  await page.emulateMedia({ reducedMotion: "reduce" }); await page.locator('.no input[value="ar"]').check();
+  expect(await page.locator(".no-pair:visible .no-record .no-words").evaluate(e => e.getAnimations().length), "still with reduced motion").toBe(0);
 });

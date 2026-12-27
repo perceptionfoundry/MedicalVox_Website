@@ -186,8 +186,8 @@ export const CLAIMS = {
     source: "SPEC 4, Languages", state: "built", status: "needs-signoff",
   },
   "no-text": {
-    en: "English and German are written as spoken. Arabic, Urdu and Hindi become an English record. Every translated line is checked for lost negations and changed numbers, and a line that fails is marked for the doctor.",
-    de: "Deutsch und Englisch werden dokumentiert, wie gesprochen. Aus Arabisch, Urdu und Hindi entsteht eine englische Dokumentation. Jede übersetzte Zeile wird auf verlorene Verneinungen und veränderte Zahlen geprüft; was nicht besteht, wird für die ärztliche Prüfung markiert.",
+    en: "English and German are written as spoken. Arabic and Urdu become an English record. Every translated line is checked for lost negations and changed numbers, and a line that fails is marked for the doctor.",
+    de: "Deutsch und Englisch werden dokumentiert, wie gesprochen. Aus Arabisch und Urdu entsteht eine englische Dokumentation. Jede übersetzte Zeile wird auf verlorene Verneinungen und veränderte Zahlen geprüft; was nicht besteht, wird für die ärztliche Prüfung markiert.",
     source: "SPEC 4, Languages", state: "built", status: "needs-signoff",
   },
   "no-kept": {

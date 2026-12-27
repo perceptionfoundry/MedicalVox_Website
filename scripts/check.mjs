@@ -12,7 +12,7 @@ for (const file of files) {
   const html = readFileSync(file, "utf8"), { exempt, seen } = texts(html);
   for (const hit of hits(html, list)) say(file, `forbidden: "${hit}"`);
   for (const cell of exempt) console.log(`exempt  ${file}: ${cell}`);
-  if (/[\u0600-\u06ff\u0900-\u097f]/.test(seen) && /Keine Brustschmerzen/.test(seen) && !/data-german-pair/.test(html)) say(file, "a German record beside Arabic, Urdu or Hindi speech");
+  if (/[\u0600-\u06ff\u0900-\u097f]/.test(seen) && /Keine Brustschmerzen/.test(seen) && !/data-german-pair/.test(html)) say(file, "a German record beside Arabic or Urdu speech");
   if (production && /\[OWNER|Draft, not legally reviewed|Entwurf, nicht rechtlich geprüft/.test(html)) say(file, "still has open owner text");
   if (/<style|\sstyle="|\son\w+="/.test(html)) say(file, "inline style or script, which the security policy blocks");
   for (const [, image] of html.matchAll(/og:image" content="https?:\/\/[^/"]+([^"]+)"/g)) if (!existsSync(`dist${image}`)) say(file, `missing picture ${image}, run npm run og`);

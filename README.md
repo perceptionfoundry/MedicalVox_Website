@@ -32,4 +32,4 @@ docker run -d --read-only --cap-drop ALL --env-file .env -e HOST=0.0.0.0 -e PORT
 
 **Approve a statement:** in `src/content/claims.ts` set `status: "approved"`, in `src/content/claims-pages.ts` change `open(` to `approved(`, after the regulatory lead has signed the wording. A production build fails until all needed statements are approved.
 
-**Change a sentence in Arabic, Urdu or Hindi:** the files in `public/fonts` hold only the letters used today. Make them again from the `@fontsource` packages with `pyftsubset`, otherwise new letters fall back to another font.
+**Change a sentence in Arabic or Urdu:** the files in `public/fonts` hold only the letters used today. Make them again from the `@fontsource` packages with `pyftsubset`, otherwise new letters fall back to another font.

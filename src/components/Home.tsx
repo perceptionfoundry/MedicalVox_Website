@@ -102,7 +102,6 @@ function Place({ lang }: Props) {
 const PAIRS = [
   { id: "ar", dir: "rtl", own: "العربية", before: "", no: "لا", after: " يوجد ألم في الصدر", record: "en" },
   { id: "ur", dir: "rtl", own: "اردو", before: "سینے میں درد ", no: "نہیں", after: " ہے", record: "en" },
-  { id: "hi", dir: "ltr", own: "हिन्दी", before: "सीने में दर्द ", no: "नहीं", after: " है", record: "en" },
   { id: "de", dir: "ltr", own: "Deutsch", before: "", no: "Keine", after: " Brustschmerzen", record: "de" },
 ] as const;
 
@@ -128,6 +127,7 @@ function No({ lang }: Props) {
               <p className="no-words" lang={pair.id} dir={pair.dir}>{pair.before}<mark>{pair.no}</mark>{pair.after}</p></div>
             <div className="no-record"><p className="aside">{ui.record}: {pair.record === "de" ? ui.german : ui.english}</p>
               <p className="no-words" lang={pair.record}>{pair.record === "de" ? <><mark>Keine</mark> Brustschmerzen</> : <><mark>No</mark> chest pain</>}</p></div>
+            <span className="no-thread" aria-hidden="true" />
           </div>
         ))}
       </div>

@@ -106,7 +106,7 @@ export const PAGE_CLAIMS = {
   "t-2-t": open(fail, "built", "Failures", "Ausfälle"),
   "t-2-x": open(fail, "built", "We switch off the connection, the AI server and the hospital’s system during the work, and check that nothing is lost and nothing arrives twice.", "Wir schalten mitten in der Arbeit Verbindung, KI-Server und Krankenhaussystem ab und prüfen, dass nichts verloren geht und nichts doppelt ankommt."),
   "t-3-t": open("4, Languages", "built", "Translation", "Übersetzung"),
-  "t-3-x": open("4, Languages", "built", "Sentences in Arabic, Urdu and Hindi are translated, and we look for changed numbers and lost negations.", "Sätze auf Arabisch, Urdu und Hindi werden übersetzt, und wir suchen nach veränderten Zahlen und verlorenen Verneinungen."),
+  "t-3-x": open("4, Languages", "built", "Sentences in Arabic and Urdu are translated, and we look for changed numbers and lost negations.", "Sätze auf Arabisch und Urdu werden übersetzt, und wir suchen nach veränderten Zahlen und verlorenen Verneinungen."),
   "t-4-t": open("5, Pages", "built", "The tests themselves", "Die Prüfungen selbst"),
   "t-4-x": open("5, Pages", "built", "We build in faults on purpose and check that our tests find them.", "Wir bauen absichtlich Fehler ein und prüfen, ob unsere Tests sie finden."),
   "t-no-1": open("5, Patient data page", "built", "Real patients, and a real ward with its noise", "Echte Patientinnen und Patienten, und eine echte Station mit ihren Geräuschen"),
