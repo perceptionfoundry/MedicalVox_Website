@@ -27,12 +27,11 @@ First market is Germany, then the rest of the EU.
 
 ## 2. Files you have
 
-- `brand/medicalvox-logo.svg`, or `brand/medicalvox-logo.png` (594 × 110 px): the official logo. Prefer the SVG. Never redraw, recolour, crop or stretch it. Show the PNG at 297 px wide or less so it stays sharp on 2x screens.
+- `brand/medicalvox-logo.png` (594 × 110 px): the official logo. An SVG, if the owner has one, is better. Never redraw, recolour, crop or stretch it. Show the PNG at 297 px wide or less so it stays sharp on 2x screens.
 - `reference/medicalvox-design-reference.html`: a working hero, the colour theme and the core components. **If it exists, this is the approved look.** Open it in a browser, use it in both languages and at 390 px and 1440 px, and read its code before you design anything. Its content may be older than this file: **take the look from the reference and every fact and sentence from here.**
 
-**Check for both before you start. On 27 December 2026 neither was in the repository.**
+**The logo is there. On 27 December 2026 the reference was not in the repository.**
 
-- **No logo:** stop and ask the owner for it. Do not draw a substitute.
 - **No reference:** design from sections 5 to 7, which describe the hero in words, and tell the owner that you did.
 
 When you port the hero, keep its look and behaviour and improve the engineering. The reference builds its content in JavaScript; the site must ship it as real HTML and only enhance it with script.
@@ -394,7 +393,7 @@ Rules:
 
 ## 8. Engineering
 
-**Stack:** Astro 7 with TypeScript, static output, the Node adapter for the two form endpoints, plain CSS with custom properties and `@layer`, and custom elements for the set pieces. No UI framework, no CSS framework. The site must load fast, and hospital security teams will inspect it. These were the current versions on 27 December 2026: astro 7.5.3, @astrojs/node 11.2.2, @astrojs/sitemap 3.7.8, @astrojs/check 0.9.12, zod 4.6.7, @playwright/test 1.66.1, @axe-core/playwright 4.14.1, @lhci/cli 0.18.0. Let npm choose the TypeScript version (6.x that day), because `@astrojs/check` depends on it. Read the current Astro docs for i18n, content security policy and fonts before using them.
+**Stack (decided by the owner on 27 December 2026: React):** React 19 with TypeScript, built by Vite 8. Every page is rendered to real HTML at build time; in the browser, React runs only in the set pieces. Plain CSS with custom properties and `@layer`, a small Node server for the files, the security headers and the two form endpoints. No router, no CSS framework, no component library. The site must load fast, and hospital security teams will inspect it. Exact versions are pinned in `package.json`.
 
 - **Languages:** locales `en` and `de`, both prefixed. `/` redirects by `Accept-Language`, falling back to English, with no location lookup and no cookie. Add `hreflang` for both plus `x-default`. Structure the content so a third language needs only new files.
 - **No tracking:** no cookies, no local storage, no analytics, no third-party requests of any kind, including fonts, maps, video and CAPTCHAs. The site then needs no consent banner, and that is itself a trust signal. Say so in the footer once the tests prove it.
@@ -424,7 +423,7 @@ The hero demo must keep the line "Fictional consultation, shown for illustration
 
 ## 10. Checks and definition of done
 
-- `npm run check`: `astro check`, build, claims check, language check, internal links, and a comparison of German and English keys. In production mode it also fails if any `[OWNER:` text or draft banner remains.
+- `npm run check`: type check, build, claims check, language check, internal links, and a comparison of German and English keys. In production mode it also fails if any `[OWNER:` text or draft banner remains.
 - `npm run test`: Playwright on every page in both languages at 390 and 1440 px, covering:
   - axe finds no WCAG A or AA violations;
   - no horizontal scrolling at 320, 390, 768, 1024, 1440 and 1920 px;

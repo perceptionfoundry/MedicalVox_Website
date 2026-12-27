@@ -1,0 +1,13 @@
+/* Shared with the portal: colours, type and shape of MedicalVox. */
+:root {
+  --voice: #08c4be; --thread-mid: #369bb3; --record: #5d77aa;
+  --voice-text: #08706e; --record-text: #3f5a91;
+  --action: #34508a; --action-hover: #273f70;
+  --voice-tint: #ddf5f3; --voice-mark: #a6e9e5; --record-tint: #e8edf6;
+  --ink: #14213d; --muted: #51607c; --control: #7688a8; --hairline: #cfd9e6;
+  --paper: #f3f8fa; --sheet: #fff;
+  --draft: #7a4e00; --draft-tint: #fff1d2; --error: #a8261c;
+  --font: "Atkinson Hyperlegible Next", system-ui, sans-serif;
+  --field: 28px; --button: 12px; --note: 6px;
+  --gutter: max(20px, calc((100vw - 1280px) / 2));
+}
