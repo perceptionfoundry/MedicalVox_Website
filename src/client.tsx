@@ -32,12 +32,10 @@ for (const place of document.querySelectorAll<HTMLElement>("[data-island]")) {
   if (place.dataset.island === "trace") start(place, Trace); else near.observe(place);
 }
 
-// The language piece plays once when it is on the screen, and again for each language chosen (home.css, .no-thread).
-const stage = document.querySelector(".no-stage");
-if (stage && stage.getBoundingClientRect().top > innerHeight) {
-  stage.setAttribute("data-wait", "");
-  const seen = new IntersectionObserver(([entry]) => {
-    if (entry?.isIntersecting) { stage.removeAttribute("data-wait"); seen.disconnect(); }
-  }, { threshold: .6 });
-  seen.observe(stage);
+// The documents and the languages play once when they are on the screen, and again for each choice (home.css).
+const seen = new IntersectionObserver(entries => {
+  for (const { isIntersecting, target } of entries) if (isIntersecting) { target.removeAttribute("data-wait"); seen.unobserve(target); }
+}, { threshold: .35 });
+for (const stage of document.querySelectorAll(".docs-stage, .no-stage")) {
+  if (stage.getBoundingClientRect().top > innerHeight) { stage.setAttribute("data-wait", ""); seen.observe(stage); }
 }

@@ -18,8 +18,8 @@ const page = (id: string, path: [string, string], title: [string, string], descr
 
 export const PAGES = [
   page("home", ["", ""], ["Clinical notes you can trace back", "Dokumentation, die sich belegen lässt"],
-    ["MedicalVox drafts the clinical note from the conversation between doctor and patient. A doctor checks and signs it.",
-     "MedicalVox entwirft die ärztliche Dokumentation aus dem Gespräch. Ärztinnen und Ärzte prüfen und unterschreiben sie."]),
+    ["MedicalVox drafts the clinical note from the conversation, and letters and certificates from the signed note. A doctor signs each one.",
+     "MedicalVox entwirft die Dokumentation aus dem Gespräch und daraus Briefe und Bescheinigungen. Unterschrieben wird immer ärztlich."]),
   page("product", ["product", "produkt"], ["Product", "Produkt"],
     ["One visit from today’s list to the signed note.", "Ein Besuch, von der Tagesliste bis zur unterschriebenen Dokumentation."]),
   page("integration", ["integration", "integration"], ["Integration", "Integration"],

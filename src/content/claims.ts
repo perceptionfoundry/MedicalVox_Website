@@ -21,8 +21,8 @@ export const CLAIMS = {
     source: "SPEC 4, The consultation", state: "built", status: "needs-signoff",
   },
   "hero-lead": {
-    en: "MedicalVox drafts the note from the conversation. You check it and sign it, and it goes to your hospital’s system.",
-    de: "MedicalVox entwirft die Dokumentation aus dem Gespräch. Sie prüfen und unterschreiben, danach geht sie in Ihr Krankenhaussystem.",
+    en: "MedicalVox drafts the note from the conversation. You check it and sign it, and it goes to your hospital’s system. Letters and certificates are drafted from it.",
+    de: "MedicalVox entwirft die Dokumentation aus dem Gespräch. Sie prüfen und unterschreiben, danach geht sie in Ihr Krankenhaussystem. Briefe und Bescheinigungen entstehen daraus.",
     source: "SPEC 4, The consultation; In the hospital", state: "built", status: "needs-signoff",
   },
   "trace-intro": {
@@ -64,6 +64,51 @@ export const CLAIMS = {
     en: "AI may put a section into clinical language. Words that nobody said stay highlighted until a doctor accepts or changes the section. Only a doctor can sign.",
     de: "Die KI darf einen Abschnitt fachsprachlich formulieren. Wörter, die niemand gesagt hat, bleiben markiert, bis der Abschnitt ärztlich angenommen oder geändert ist. Unterschreiben können nur Ärztinnen und Ärzte.",
     source: "SPEC 4, The consultation", state: "built", status: "needs-signoff",
+  },
+  "docs-title": {
+    en: "The signed note becomes the letter, the certificate, the handout.",
+    de: "Aus dem Unterschriebenen werden Brief, Bescheinigung und Patienteninformation.",
+    source: "SPEC 4, Documents", state: "built", status: "needs-signoff",
+  },
+  "docs-text": {
+    en: "You choose the document. MedicalVox drafts it from your signed note. You complete it, check it and sign it too. Then it goes to your hospital’s system.",
+    de: "Sie wählen das Dokument. MedicalVox entwirft es aus Ihrer unterschriebenen Dokumentation. Sie ergänzen, prüfen und unterschreiben auch dieses. Danach geht es in Ihr Krankenhaussystem.",
+    source: "SPEC 4, Documents", state: "built", status: "needs-signoff",
+  },
+  "docs-referral": {
+    en: "History, findings and treatment come from the note. The addressee and the question for the specialist come from you, and so does a diagnosis that nobody spoke about.",
+    de: "Anamnese, Befund und Therapie kommen aus der Dokumentation. Empfänger und Fragestellung kommen von Ihnen, ebenso eine Diagnose, über die niemand gesprochen hat.",
+    source: "SPEC 4, Documents", state: "built", status: "needs-signoff",
+  },
+  "docs-gp": {
+    en: "The family doctor reads what was found, what was done and what comes next.",
+    de: "Die Hausarztpraxis liest, was gefunden und getan wurde und wie es weitergeht.",
+    source: "SPEC 4, Documents", state: "built", status: "needs-signoff",
+  },
+  "docs-sick": {
+    en: "Only the doctor gives the dates. Apart from the diagnosis, nothing from the conversation goes into it. It does not replace Germany’s electronic sick note (eAU).",
+    de: "Den Zeitraum bestimmen nur Sie. Außer der Diagnose geht nichts aus dem Gespräch hinein. Sie ersetzt nicht die elektronische Arbeitsunfähigkeits\u00adbescheinigung (eAU).",
+    source: "SPEC 4, Documents", state: "built", status: "needs-signoff",
+  },
+  "docs-patient": {
+    en: "What the patient takes home: why they came, what was found, what to do. It is not a copy of the record.",
+    de: "Zum Mitnehmen: Anlass, Befund und was zu tun ist. Keine Kopie der Dokumentation.",
+    source: "SPEC 4, Documents", state: "built", status: "needs-signoff",
+  },
+  "docs-more": {
+    en: "Also available: a request for tests, a discharge summary and, in German, the Arztbrief.",
+    de: "Außerdem: Untersuchungsanforderung, Epikrise und Arztbrief.",
+    source: "SPEC 4, Documents", state: "built", status: "needs-signoff",
+  },
+  "docs-kept": {
+    en: "A signed document is never overwritten. A correction is a new version, and the old one is kept.",
+    de: "Ein unterschriebenes Dokument wird nie überschrieben. Eine Korrektur ist eine neue Fassung, die alte bleibt erhalten.",
+    source: "SPEC 4, Documents", state: "built", status: "needs-signoff",
+  },
+  "docs-design": {
+    en: "In development: your hospital’s own templates and design, with logo and letterhead, for the documents you give your patients.",
+    de: "In Entwicklung: eigene Vorlagen und Gestaltung Ihres Krankenhauses, mit Logo und Briefkopf, für die Dokumente, die Ihre Patienten erhalten.",
+    source: "SPEC 4, Documents", state: "planned", status: "needs-signoff",
   },
   "why-title": {
     en: "reasons hospitals can check for themselves.",

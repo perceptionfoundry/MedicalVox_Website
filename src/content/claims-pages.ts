@@ -33,9 +33,9 @@ export const PAGE_CLAIMS = {
   "p6-t": open(control, "built", "A doctor signs", "Unterschrieben wird ärztlich"),
   "p6-x": open(control, "built", "A signed note is never overwritten. A correction is a new version, and the old one is kept.", "Unterschriebenes wird nie überschrieben. Eine Korrektur ist eine neue Fassung, die alte bleibt erhalten."),
   "p6-w": open(control, "built", "Only a doctor can sign. The AI cannot.", "Nur Ärztinnen und Ärzte können unterschreiben. Die KI kann es nicht."),
-  "p7-t": open(visit, "built", "Letters come from the signed note", "Briefe entstehen aus der unterschriebenen Dokumentation"),
-  "p7-x": open(visit, "built", "A referral or a letter to the GP is drafted from what has been signed, not from the conversation.", "Eine Überweisung oder ein Brief an die Hausarztpraxis entsteht aus dem Unterschriebenen, nicht aus dem Gespräch."),
-  "p7-w": open(visit, "built", "The doctor chooses the letter, checks it and signs it too.", "Der Brief wird ärztlich ausgewählt, geprüft und ebenfalls unterschrieben."),
+  "p7-t": open(visit, "built", "Letters and certificates come from the signed note", "Briefe und Bescheinigungen entstehen aus der unterschriebenen Dokumentation"),
+  "p7-x": open(visit, "built", "Referral, letter to the GP, sick certificate, patient information, request for tests, discharge summary and, in German, the Arztbrief. Each is drafted from what has been signed, not from the conversation.", "Überweisung, Hausarztbrief, Arbeitsunfähigkeits\u00adbescheinigung, Patienteninformation, Untersuchungsanforderung, Epikrise und Arztbrief. Alle entstehen aus dem Unterschriebenen, nicht aus dem Gespräch."),
+  "p7-w": open(visit, "built", "The doctor chooses the document, adds what only a doctor can know, checks it and signs it too.", "Das Dokument wird ärztlich ausgewählt, ergänzt, geprüft und ebenfalls unterschrieben."),
   "p8-t": open(hospital, "built", "It is filed in your hospital’s system", "Es liegt in Ihrem Krankenhaussystem"),
   "p8-x": open(hospital, "built", "After the signature the note goes there by itself, as PDF and, where your system takes it, as FHIR. If your system is down, it waits and arrives later, once.", "Nach der Unterschrift geht die Dokumentation von selbst dorthin, als PDF und, wenn Ihr System es annimmt, als FHIR. Steht Ihr System, wartet sie und kommt später an, genau einmal."),
   "p8-w": open(hospital, "built", "Nobody has to do anything.", "Niemand muss etwas tun."),
@@ -96,6 +96,7 @@ export const PAGE_CLAIMS = {
   "s-class": open("5, Patient data page", "built", "To be confirmed", "Noch zu bestätigen"),
   "s-clin": open("5, Patient data page", "built", "Not done yet", "Noch nicht erfolgt"),
   "s-link": open("5, Patient data page", "built", "Not done yet", "Noch nicht erfolgt"),
+  "s-design": open("4, Documents", "planned", "In development. Today documents have one neutral layout", "In Entwicklung. Heute haben die Dokumente ein neutrales Layout"),
   "s-keep": open("5, Patient data page", "built", "No automatic expiry. To be agreed with each hospital’s data protection officer", "Kein automatischer Ablauf. Mit den Datenschutzbeauftragten jedes Krankenhauses festzulegen"),
 
   // How we test

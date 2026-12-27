@@ -14,6 +14,7 @@ Then, in any order:
 
 - New measurements on the release set-up, before any figure is published: time to the draft, delay of the live text, speaker, translation and noise, each with sample size and date
 - Whether a German record from Arabic or Urdu is planned. It would matter for German hospitals; today the site must not suggest it
+- Documents: which hospital designs and templates come first, and whether the German electronic sick note (eAU) is planned
 - Contract wording about the end of a licence, before reason 6 is shown
 - Hardware requirements for the Integration page
 - Team names, roles, photos and each person's consent

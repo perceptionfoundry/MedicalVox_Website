@@ -17,3 +17,5 @@ React 19, TypeScript, Vite 8. Pages are plain HTML from the build; React runs in
 **Left out on purpose:** the "Listen" button of the hero, because there is no recording yet, and the automatic check after every answer of Claude Code in `.claude/settings.json`, because it changes the owner's own tool; `npm run check` does the same by hand.
 
 **Changed on 27 December 2026 at the owner's wish:** Hindi is no longer mentioned on the site. In the languages section a thread carries the spoken words into the record, once when it comes on the screen and once for each language chosen.
+
+**Added on 27 December 2026 at the owner's wish:** the documents section on the home page (referral, letter to the GP, sick certificate, patient information). The hospital's own templates and design are not built in the engine yet and are marked "In development". Once they are, change `docs-design`, `s-design` and the letterhead in `Documents.tsx`.

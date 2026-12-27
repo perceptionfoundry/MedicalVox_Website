@@ -67,7 +67,7 @@ These rules have no exceptions. MedicalVox is not certified yet, no hospital use
 
 - **Built**: present tense. `approved` once the regulatory lead has signed the copy.
 - **Part built**: the server side works, the app screen for it does not exist yet. `needs-signoff` until the owner confirms that it ships.
-- **Planned**: only on the Partners and Portal pages, always labelled "In development".
+- **Planned**: on the Partners and Portal pages and, for the hospital's own document design, in the documents section and the status table. Always labelled "In development".
 
 **The consultation**
 
@@ -84,6 +84,15 @@ These rules have no exceptions. MedicalVox is not certified yet, no hospital use
 | Earlier visits can be summarised before the consultation | Built |
 | From the signed note the doctor creates letters, such as a referral or a letter to the GP, and signs them too | Built |
 | A photo or a PDF can be added, and goes to the hospital's system with the signature | Part built |
+
+**Documents.** One of the main features (owner, 27 December 2026). It has its own section on the home page.
+
+| Fact | State |
+|---|---|
+| From the signed note the doctor drafts a referral, a letter to the GP, a sick certificate, patient information, a request for tests, a discharge summary and, in German only, the Arztbrief | Built |
+| What a conversation cannot supply, such as addressee or dates, is entered by the doctor. Each document is signed by a doctor, versioned, and goes to the hospital's system | Built |
+| The sick certificate is not Germany's electronic sick note (eAU). Say so beside it | Built |
+| The hospital's own templates and design, with logo and letterhead. Today there is one neutral layout | Planned |
 
 **Languages.** Be exact here, because this is easy to overstate:
 
@@ -219,6 +228,7 @@ Also build a 404 page in both languages that links to the four main pages.
 | 2 | **The problem** | "Employed doctors in Germany report about three hours of administrative work a day." Then: MedicalVox drafts the note from the conversation that takes place anyway. | „Angestellte Ärztinnen und Ärzte in Deutschland berichten von rund drei Stunden Verwaltungsarbeit am Tag." |
 | 3 | **The note takes shape** | "The note takes shape while you talk." It works out who is speaking, leaves small talk out and files each statement in one of six sections. A section nobody spoke about stays empty, and you see that. | „Die Dokumentation entsteht, während Sie sprechen." |
 | 4 | **Who decides** | "The AI drafts. The doctor decides." Words the AI added are highlighted until you accept them. Only a doctor can sign. | „Die KI entwirft. Ärztinnen und Ärzte entscheiden." |
+| 4a | **Documents** | "The signed note becomes the letter, the certificate, the handout." Choose a document and see which lines of the note go into it and what the doctor enters. | „Aus dem Unterschriebenen werden Brief, Bescheinigung und Patienteninformation." |
 | 5 | **Why MedicalVox** | "Six reasons hospitals can check for themselves." See the list below. | „Sechs Gründe, die Sie selbst prüfen können." |
 | 6 | **Into your hospital system** | "Signed here. Filed in your system." Today's visits come in, signed notes go out, through REST, FHIR (ISiK) or HL7 v2. If your system is down, notes wait and arrive later. | „Hier unterschrieben. In Ihrem System abgelegt." |
 | 7 | **Where it runs** | "It runs on infrastructure your hospital controls." No outside AI provider. Each hospital has its own database, keys and storage. | „Es läuft auf Infrastruktur unter der Kontrolle Ihres Krankenhauses." |

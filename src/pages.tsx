@@ -44,7 +44,7 @@ function Product({ lang }: BodyProps) {
     <><p className="draft">{w.draft}</p><ul className="rows">{NOTE.map(s => <li key={s.id}><b>{s.title[lang]}</b>{s.lines.length ? <span>{s.id === "summary" ? "…" : s.lines[0]?.text[lang]}</span> : <span className="faint">{w.empty}</span>}</li>)}</ul></>,
     <><p className="screen-text"><mark>{t("Auscultation:", "Auskultation:")}</mark> {t("lungs clear on both sides.", "Lunge beidseits frei.")}</p><p className="screen-said"><small>{w.doctor} {spoken("lungs")?.time}</small><q>{spoken("lungs")?.text[lang]}</q></p><p className="screen-buttons" aria-hidden="true"><span>{t("Accept", "Annehmen")}</span><span>{t("Change", "Ändern")}</span></p></>,
     <><p className="screen-text">{line("n-rest")}</p><p className="screen-sign">{t("Dr Weber", "Dr. Weber")}</p><p className="screen-ok">{t("Signed by a doctor. Drafted with AI.", "Ärztlich unterschrieben. Mit KI entworfen.")}</p></>,
-    <><h3>{t("Letters", "Briefe")}</h3><ul className="rows">{[[t("Letter to the GP", "Brief an die Hausarztpraxis"), t("signed", "unterschrieben")], [t("Referral", "Überweisung"), w.draft]].map(([k, v]) => <li key={k}>{k}<small>{v}</small></li>)}</ul></>,
+    <><h3>{t("Documents", "Dokumente")}</h3><ul className="rows">{[[t("Letter to the GP", "Brief an die Hausarztpraxis"), t("signed", "unterschrieben")], [t("Referral", "Überweisung"), w.draft], [t("Sick certificate", "Arbeitsunfähigkeits\u00adbescheinigung"), w.draft]].map(([k, v]) => <li key={k}>{k}<small>{v}</small></li>)}</ul></>,
     <><h3>{t("Hospital system", "Krankenhaussystem")}</h3><ul className="rows">{[[t("Note", "Dokumentation"), "PDF, FHIR"], [t("Letter to the GP", "Brief an die Hausarztpraxis"), "PDF"]].map(([k, v]) => <li key={k}>{k}<small>{v}</small></li>)}</ul></>,
   ];
   return (
@@ -54,7 +54,7 @@ function Product({ lang }: BodyProps) {
         {screens.map((screen, i) => {
           const n = i + 1, id = (s: string) => `p${n}-${s}` as ClaimId;
           return (
-            <li key={n}>
+            <li key={n} id={n === 7 ? "letters" : undefined}>
               <div className="visit-text"><h2><Say id={id("t")} lang={lang} /></h2><p><Say id={id("x")} lang={lang} /></p><p className="visit-who"><b>{t("Who decides", "Wer entscheidet")}</b> <Say id={id("w")} lang={lang} /></p></div>
               <div className="screen" role="group" aria-label={t(`Example for step ${n}`, `Beispiel zu Schritt ${n}`)}>{screen}</div>
             </li>
@@ -115,6 +115,7 @@ function PatientData({ lang }: BodyProps) {
           { head: t("Regulatory classification of the documentation assistant", "Regulatorische Einordnung des Dokumentationsassistenten"), cells: [S("s-class")] },
           { head: t("Clinical validation", "Klinische Validierung"), cells: [S("s-clin")] },
           { head: t("Connection to a real hospital’s system", "Anbindung an das System eines echten Krankenhauses"), cells: [S("s-link")] },
+          { head: t("Documents in your hospital’s own design", "Dokumente in der Gestaltung Ihres Krankenhauses"), cells: [S("s-design")] },
           { head: t("Retention period", "Aufbewahrungsfrist"), cells: [S("s-keep")] },
           { head: t("Independent security review", "Unabhängige Sicherheitsprüfung"), cells: ["[OWNER: state]"] },
         ]} /></div></section>

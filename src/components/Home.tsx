@@ -6,6 +6,7 @@ import { UI } from "../content/ui";
 import { NOTE, SPOKEN } from "../content/visit";
 import { WORDS } from "../content/visit-words";
 import { DataMap } from "./DataMap";
+import { Documents } from "./Documents";
 import { Figures } from "./Figures";
 import { Island } from "./Island";
 import { Say } from "./Say";
@@ -111,9 +112,9 @@ function No({ lang }: Props) {
   return (
     <section className="no"><div className="wrap">
       <Head title="no-title" text="no-text" lang={lang} />
-      <fieldset>
+      <fieldset className="pick">
         <legend>{ui.legend}</legend>
-        <div className="no-pick">
+        <div>
           {PAIRS.map((pair, i) => (
             <label key={pair.id}><input type="radio" name="spoken" value={pair.id} defaultChecked={i === 0} />
               <span>{ui.names[pair.id]}</span>{pair.own !== ui.names[pair.id] && <span lang={pair.id} dir={pair.dir}>{pair.own}</span>}</label>
@@ -174,7 +175,7 @@ export function Home({ lang }: Props) {
       <Hero lang={lang} />
       <Problem lang={lang} />
       <section className="filing-section"><div className="wrap"><Head title="filing-title" text="filing-text" lang={lang} /></div><Island name="filing" lang={lang} /></section>
-      <Decide lang={lang} /><Why lang={lang} /><System lang={lang} /><Place lang={lang} /><No lang={lang} /><State lang={lang} /><Questions lang={lang} /><Close lang={lang} />
+      <Decide lang={lang} /><Documents lang={lang} /><Why lang={lang} /><System lang={lang} /><Place lang={lang} /><No lang={lang} /><State lang={lang} /><Questions lang={lang} /><Close lang={lang} />
     </>
   );
 }

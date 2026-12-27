@@ -260,3 +260,33 @@ test("the thread carries the spoken words into the record, beneath the words", a
   await page.emulateMedia({ reducedMotion: "reduce" }); await page.locator('.no input[value="ar"]').check();
   expect(await page.locator(".no-pair:visible .no-record .no-words").evaluate(e => e.getAnimations().length), "still with reduced motion").toBe(0);
 });
+
+for (const js of [true, false]) test.describe(js ? "documents" : "documents without JavaScript", () => {
+  test.use({ javaScriptEnabled: js });
+  test("each document takes only its lines from the note, and says what the doctor enters", async ({ page }) => {
+    const expected = { referral: [4, 3], gp: [4, 2], sick: [0, 3], patient: [2, 1] } as const;
+    for (const site of LANGS) {
+      await page.goto(`/${site}/`);
+      for (const [id, [lines, open]] of Object.entries(expected)) {
+        await page.locator(`.docs input[value="${id}"]`).check();
+        const pair = page.locator(".docs-pair:visible");
+        await expect(pair).toHaveCount(1);
+        await expect(pair.locator(".docs-open")).toHaveCount(open);
+        const marked = await pair.locator(".docs-note mark").allTextContents(), written = await pair.locator(".docs-paper dd:not(.docs-open)").allTextContents();
+        expect(marked).toHaveLength(lines); expect(written).toEqual(marked);
+        await expect(pair.locator(".docs-letterhead")).toContainText(site === "de" ? "In Entwicklung" : "In development");
+      }
+      await page.locator('.docs input[value="sick"]').check();
+      await expect(page.locator(".docs-pair:visible")).toContainText("eAU");
+    }
+  });
+});
+
+test("the documents play once they are seen, and at once with reduced motion", async ({ page }) => {
+  await page.goto("/en/");
+  const stage = page.locator(".docs-stage"), playing = () => page.locator(".docs-pair:visible .docs-paper dd").first().evaluate(e => e.getAnimations().length);
+  await expect(stage).toHaveAttribute("data-wait", "");
+  await stage.evaluate(e => e.scrollIntoView({ block: "center" })); await expect(stage).not.toHaveAttribute("data-wait");
+  await page.locator('.docs input[value="gp"]').check(); expect(await playing()).toBe(1);
+  await page.emulateMedia({ reducedMotion: "reduce" }); await page.locator('.docs input[value="patient"]').check(); expect(await playing()).toBe(0);
+});
