@@ -4,6 +4,8 @@
   --voice-text: #08706e; --record-text: #3f5a91;
   --action: #34508a; --action-hover: #273f70;
   --voice-tint: #ddf5f3; --voice-mark: #a6e9e5; --record-tint: #e8edf6;
+  /* The two invented hospitals in the documents section: not ours, so not our colours. */
+  --house-a: #1b4f8f; --house-b: #7a2e4d;
   --ink: #14213d; --muted: #51607c; --control: #7688a8; --hairline: #cfd9e6;
   --paper: #f3f8fa; --sheet: #fff;
   --draft: #7a4e00; --draft-tint: #fff1d2; --error: #a8261c;

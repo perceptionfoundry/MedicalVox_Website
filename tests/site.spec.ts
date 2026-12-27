@@ -274,7 +274,13 @@ for (const js of [true, false]) test.describe(js ? "documents" : "documents with
         await expect(pair.locator(".docs-open")).toHaveCount(open);
         const marked = await pair.locator(".docs-note mark").allTextContents(), written = await pair.locator(".docs-paper dd:not(.docs-open)").allTextContents();
         expect(marked).toHaveLength(lines); expect(written).toEqual(marked);
-        await expect(pair.locator(".docs-letterhead")).toContainText(site === "de" ? "In Entwicklung" : "In development");
+        for (const [design, name] of [["paper", "Klinikum Beispielstadt"], ["logo", "Praxisklinik am Musterberg"]] as const) {
+          await page.locator(`.docs input[value="${design}"]`).check();
+          await expect(pair.locator(".docs-head:visible")).toHaveCount(1); await expect(pair.locator(".docs-head:visible")).toContainText(name);
+          await expect(pair.locator(".docs-foot:visible")).toHaveCount(1);
+          expect(await pair.locator(".docs-paper dd:not(.docs-open)").allTextContents(), "the design changes no word").toEqual(marked);
+        }
+        await expect(page.locator(".docs")).not.toContainText(site === "de" ? "In Entwicklung" : "In development");
       }
       await page.locator('.docs input[value="sick"]').check();
       await expect(page.locator(".docs-pair:visible")).toContainText("eAU");

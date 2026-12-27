@@ -67,7 +67,7 @@ These rules have no exceptions. MedicalVox is not certified yet, no hospital use
 
 - **Built**: present tense. `approved` once the regulatory lead has signed the copy.
 - **Part built**: the server side works, the app screen for it does not exist yet. `needs-signoff` until the owner confirms that it ships.
-- **Planned**: on the Partners and Portal pages and, for the hospital's own document design, in the documents section and the status table. Always labelled "In development".
+- **Planned**: on the Partners and Portal pages. Always labelled "In development".
 
 **The consultation**
 
@@ -92,7 +92,7 @@ These rules have no exceptions. MedicalVox is not certified yet, no hospital use
 | From the signed note the doctor drafts a referral, a letter to the GP, a sick certificate, patient information, a request for tests, a discharge summary and, in German only, the Arztbrief | Built |
 | What a conversation cannot supply, such as addressee or dates, is entered by the doctor. Each document is signed by a doctor, versioned, and goes to the hospital's system | Built |
 | The sick certificate is not Germany's electronic sick note (eAU). Say so beside it | Built |
-| The hospital's own templates and design, with logo and letterhead. Today there is one neutral layout | Planned |
+| The hospital's own design (its letter paper as PDF, or logo, address, footer and one colour), our documents adapted and documents of its own. Tested with two invented hospitals, not yet with a real one's letter paper. One design per hospital | Built |
 
 **Languages.** Be exact here, because this is easy to overstate:
 

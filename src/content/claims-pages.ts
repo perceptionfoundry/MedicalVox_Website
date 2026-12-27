@@ -101,7 +101,7 @@ export const PAGE_CLAIMS = {
   "s-class": open("5, Patient data page", "built", "To be confirmed", "Noch zu bestätigen"),
   "s-clin": open("5, Patient data page", "built", "Not done yet", "Noch nicht erfolgt"),
   "s-link": open("5, Patient data page", "built", "Not done yet", "Noch nicht erfolgt"),
-  "s-design": open("4, Documents", "planned", "In development. Today documents have one neutral layout", "In Entwicklung. Heute haben die Dokumente ein neutrales Layout"),
+  "s-design": open("4, Documents", "built", "Built and tested with two invented hospitals. Not yet with a real hospital’s letter paper", "Fertig und mit zwei erfundenen Krankenhäusern geprüft. Noch nicht mit dem Briefpapier eines echten Krankenhauses"),
   "s-keep": open("5, Patient data page", "built", "No automatic expiry. To be agreed with each hospital’s data protection officer", "Kein automatischer Ablauf. Mit den Datenschutzbeauftragten jedes Krankenhauses festzulegen"),
 
   // How we test

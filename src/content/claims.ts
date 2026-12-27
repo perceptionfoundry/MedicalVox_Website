@@ -106,9 +106,9 @@ export const CLAIMS = {
     source: "SPEC 4, Documents", state: "built", status: "needs-signoff",
   },
   "docs-design": {
-    en: "In development: your hospital’s own templates and design, with logo and letterhead, for the documents you give your patients.",
-    de: "In Entwicklung: eigene Vorlagen und Gestaltung Ihres Krankenhauses, mit Logo und Briefkopf, für die Dokumente, die Ihre Patienten erhalten.",
-    source: "SPEC 4, Documents", state: "planned", status: "needs-signoff",
+    en: "Documents carry your hospital’s design: your own letter paper, or your logo, address and one colour. You can adapt our documents and add your own.",
+    de: "Dokumente tragen die Gestaltung Ihres Krankenhauses: Ihr Briefpapier oder Ihr Logo, Ihre Adresse und eine Farbe. Sie können unsere Dokumente anpassen und eigene ergänzen.",
+    source: "SPEC 4, Documents", state: "built", status: "needs-signoff",
   },
   "why-title": {
     en: "reasons hospitals can check for themselves.",

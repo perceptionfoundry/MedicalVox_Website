@@ -73,7 +73,16 @@
   .docs-note dd { padding-block: 3px; } .docs-note mark { background: #c9d5ea; box-shadow: 0 0 0 4px #c9d5ea; padding: 0; } .docs-note dd span { color: var(--muted); }
   .docs-signed { margin-top: 22px; padding-top: 12px; border-top: 2px solid var(--control); font-weight: 600; }
   .docs-paper { grid-column: 2; grid-row: 1 / 3; background: var(--sheet); border: 1px solid var(--control); border-radius: var(--note); padding: clamp(18px, 2.6vw, 34px); }
-  .docs-letterhead { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 16px; padding: 10px 14px; border: 1px dashed var(--control); border-radius: var(--note); color: var(--muted); font-size: .9375rem; }
+  .docs .docs-designs { margin-top: 18px; }
+  .docs-head, .docs-foot { display: none; }
+  .docs:has([value="paper"]:checked) .docs-head[data-design="paper"] { display: grid; grid-template-columns: 44px 1fr auto; gap: 4px 14px; align-items: center; padding-bottom: 16px; border-bottom: 2px solid var(--house-a); color: var(--house-a); }
+  .docs:has([value="logo"]:checked) .docs-head[data-design="logo"] { display: grid; justify-items: center; gap: 4px; text-align: center; color: var(--house-b); }
+  .docs:has([value="paper"]:checked) .docs-foot[data-design="paper"], .docs:has([value="logo"]:checked) .docs-foot[data-design="logo"] { display: block; }
+  .docs-head svg { width: 44px; height: 44px; fill: currentColor; } .docs-head b { font-size: 1.1875rem; line-height: 1.2; }
+  .docs-head > span { display: grid; color: var(--muted); font-size: .9375rem; } .docs-head[data-design="paper"] > span { text-align: right; }
+  .docs-foot { margin-top: 26px; padding-top: 10px; border-top: 1px solid var(--house-a); color: var(--muted); font-size: .9375rem; } .docs-foot[data-design="logo"] { border-top: 6px solid var(--house-b); text-align: center; }
+  .docs:has([value="logo"]:checked) .docs-paper h3 { color: var(--house-b); }
+  @media (max-width: 520px) { .docs:has([value="paper"]:checked) .docs-head[data-design="paper"] { grid-template-columns: 44px 1fr; } .docs-head[data-design="paper"] > span { grid-column: 2; text-align: left; } }
   .docs-paper h3 { margin: 20px 0 8px; font-size: 1.5rem; letter-spacing: -.01em; }
   .docs-paper dl > div { display: grid; grid-template-columns: 10em 1fr; gap: 2px 20px; align-items: start; padding-block: 9px; border-top: 1px solid var(--hairline); }
   .docs-paper dt { padding-top: 2px; } .docs-paper dd { grid-column: 2; }
