@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import type { Lang } from "../content/lang";
-import { UI } from "../content/ui";
+import { WORDS } from "../content/visit-words";
 import { NOTE, SPOKEN, type NoteLine } from "../content/visit";
 
 const LINES = NOTE.flatMap(section => section.lines);
@@ -30,7 +30,7 @@ function tube(x1: number, y1: number, x2: number, y2: number, bend: number) {
 const ease = (t: number) => 1 - (1 - t) ** 3;
 
 export function Trace({ lang }: { lang: Lang }) {
-  const ui = UI[lang];
+  const ui = WORDS[lang];
   const [chosen, choose] = useState(FIRST);
   const [touched, touch] = useState(false);
   const root = useRef<HTMLDivElement>(null);

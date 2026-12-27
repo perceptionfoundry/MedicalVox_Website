@@ -1,0 +1,189 @@
+import type { ReactNode } from "react";
+import { shown, type ClaimId } from "../content/claims";
+import type { Lang } from "../content/lang";
+import { link } from "../content/pages";
+import { UI } from "../content/ui";
+import { NOTE, SPOKEN } from "../content/visit";
+import { WORDS } from "../content/visit-words";
+import { Island } from "./Island";
+import { Say } from "./Say";
+
+const SURVEY = "https://www.marburger-bund.de/sites/default/files/files/2025-02/MB-Monitor%202024_Zusammenfassung_Ergebnisse_0.pdf";
+interface Props { lang: Lang }
+
+function Head({ title, text, lang }: Props & { title: ClaimId; text?: ClaimId }) {
+  return <div className="head"><h2><Say id={title} lang={lang} sentences /></h2>{text && <p className="lead"><Say id={text} lang={lang} /></p>}</div>;
+}
+
+function Hero({ lang }: Props) {
+  const ui = UI[lang];
+  return (
+    <div className="hero">
+      <div className="wrap hero-head">
+        <h1><Say id="hero-title" lang={lang} sentences /></h1>
+        <div className="hero-side">
+          <p className="lead"><Say id="hero-lead" lang={lang} /></p>
+          <p className="actions"><a className="button" href={link("demo", lang)}>{ui.bookDemo}</a><a href={link("product", lang)}>{ui.seeProduct}</a></p>
+        </div>
+      </div>
+      <p className="hint"><Say id="trace-intro" lang={lang} /></p>
+      <Island name="trace" lang={lang} />
+      <div className="wrap hero-foot"><p>{ui.fictional}</p></div>
+    </div>
+  );
+}
+
+function Problem({ lang }: Props) {
+  const ui = UI[lang];
+  return (
+    <section className="problem"><div className="wrap">
+      <h2><Say id="problem-title" lang={lang} /></h2>
+      <div><p className="lead"><Say id="problem-text" lang={lang} /></p><p className="aside">{ui.sourceLabel}: <a href={SURVEY} hrefLang="de">{ui.survey}</a></p></div>
+    </div></section>
+  );
+}
+
+function Decide({ lang }: Props) {
+  return <section className="decide"><div className="wrap"><Head title="decide-title" text="decide-text" lang={lang} /><Island name="signature" lang={lang} /></div></section>;
+}
+
+function Why({ lang }: Props) {
+  const ui = UI[lang], w = ui.why, place = ui.place;
+  const spoken = SPOKEN.find(s => s.id === "chest"), line = NOTE[0]?.lines[1];
+  const reasons: { id: ClaimId; needs?: ClaimId; page: string; proof: ReactNode }[] = [
+    { id: "why-source", needs: "why-source-text", page: "product", proof: <div className="proof-source"><p className="proof-note">{line?.text[lang]}</p><p className="proof-said">{spoken && <>{WORDS[lang][spoken.who]} {spoken.time} <q>{spoken.text[lang]}</q></>}</p></div> },
+    { id: "why-sign", needs: "why-sign-text", page: "product", proof: <div className="proof-list"><h4>{w.check}</h4><ul>{w.checks.map(c => <li key={c}>{c}</li>)}</ul></div> },
+    { id: "why-place", needs: "why-place-text", page: "patient-data", proof: <ul className="proof-place">{[place.tablet, place.site, place.ai, place.system].map(p => <li key={p}>{p}</li>)}</ul> },
+    { id: "why-system", needs: "why-system-text", page: "integration", proof: <div className="proof-system"><p>REST</p><p>FHIR (ISiK)</p><p>HL7 v2</p><dl><dt>{w.inTitle}</dt><dd>{w.in}</dd><dt>{w.outTitle}</dt><dd>{w.out}</dd></dl></div> },
+    { id: "why-failure", page: "integration", proof: <dl className="proof-failure">{([["network", "why-failure-net"], ["ai", "why-failure-ai"], ["his", "why-failure-his"]] as const).filter(([, c]) => shown(c)).map(([k, c]) => <div key={k}><dt>{w[k]}</dt><dd><Say id={c} lang={lang} /></dd></div>)}</dl> },
+    { id: "why-switch", needs: "why-switch-text", page: "integration", proof: null },
+  ];
+  const ready = reasons.filter(r => shown(r.id) && (!r.needs || shown(r.needs)));
+  return (
+    <section className="why"><div className="wrap">
+      <div className="head"><h2>{w.counts[ready.length]} <Say id="why-title" lang={lang} /></h2></div>
+      <ol>
+        {ready.map(r => (
+          <li key={r.id}>
+            <h3><Say id={r.id} lang={lang} /></h3>
+            <div>{r.needs && <p><Say id={r.needs} lang={lang} /></p>}{r.proof}
+              <p><a href={link(r.page, lang)}>{w.more}<span className="sr">: <Say id={r.id} lang={lang} /></span></a></p></div>
+          </li>
+        ))}
+      </ol>
+    </div></section>
+  );
+}
+
+function System({ lang }: Props) {
+  return (
+    <section className="system"><div className="wrap">
+      <Head title="system-title" text="system-text" lang={lang} />
+      <Island name="cut" lang={lang} />
+      <p className="after"><Say id="system-limit" lang={lang} /> <a href={link("integration", lang)}>{UI[lang].integration}</a></p>
+    </div></section>
+  );
+}
+
+function Place({ lang }: Props) {
+  const ui = UI[lang], p = ui.place;
+  return (
+    <section className="place"><div className="wrap">
+      <Head title="place-title" text="place-text" lang={lang} />
+      <div className="map">
+        <div className="map-border">
+          <h3>{p.border}</h3>
+          <ul>
+            <li className="map-tablet">{p.tablet}<small>{p.sound}</small></li>
+            <li className="map-site">{p.site}</li>
+            <li className="map-ai">{p.ai}<small>{p.soundText}</small></li>
+            <li className="map-storage">{p.storage}</li>
+            <li className="map-system">{p.system}<small>{p.signed}</small></li>
+          </ul>
+        </div>
+        <div className="map-outside"><h3>{p.outside}</h3><p>{p.none}</p></div>
+      </div>
+      <ul className="facts">{(["place-own", "place-encrypted", "place-none"] as const).filter(shown).map(id => <li key={id}><Say id={id} lang={lang} /></li>)}</ul>
+      <p className="after"><a href={link("patient-data", lang)}>{ui.patientData}</a></p>
+    </div></section>
+  );
+}
+
+const PAIRS = [
+  { id: "ar", dir: "rtl", own: "العربية", before: "", no: "لا", after: " يوجد ألم في الصدر", record: "en" },
+  { id: "ur", dir: "rtl", own: "اردو", before: "سینے میں درد ", no: "نہیں", after: " ہے", record: "en" },
+  { id: "hi", dir: "ltr", own: "हिन्दी", before: "सीने में दर्द ", no: "नहीं", after: " है", record: "en" },
+  { id: "de", dir: "ltr", own: "Deutsch", before: "", no: "Keine", after: " Brustschmerzen", record: "de" },
+] as const;
+
+/** Works without script: the radio buttons choose which pair is shown (see .no in index.css). */
+function No({ lang }: Props) {
+  const ui = UI[lang].no;
+  return (
+    <section className="no"><div className="wrap">
+      <Head title="no-title" text="no-text" lang={lang} />
+      <fieldset>
+        <legend>{ui.legend}</legend>
+        <div className="no-pick">
+          {PAIRS.map((pair, i) => (
+            <label key={pair.id}><input type="radio" name="spoken" value={pair.id} defaultChecked={i === 0} />
+              <span>{ui.names[pair.id]}</span>{pair.own !== ui.names[pair.id] && <span lang={pair.id} dir={pair.dir}>{pair.own}</span>}</label>
+          ))}
+        </div>
+      </fieldset>
+      <div className="no-stage" role="status">
+        {PAIRS.map(pair => (
+          <div className="no-pair" data-pair={pair.id} data-german-pair={pair.id === "de" ? "" : undefined} key={pair.id}>
+            <div className="no-spoken"><p className="aside">{ui.spoken}: {ui.names[pair.id]}</p>
+              <p className="no-words" lang={pair.id} dir={pair.dir}>{pair.before}<mark>{pair.no}</mark>{pair.after}</p></div>
+            <div className="no-record"><p className="aside">{ui.record}: {pair.record === "de" ? ui.german : ui.english}</p>
+              <p className="no-words" lang={pair.record}>{pair.record === "de" ? <><mark>Keine</mark> Brustschmerzen</> : <><mark>No</mark> chest pain</>}</p></div>
+          </div>
+        ))}
+      </div>
+      <p className="after"><Say id="no-kept" lang={lang} /></p>
+    </div></section>
+  );
+}
+
+function State({ lang }: Props) {
+  const ui = UI[lang].state;
+  const list = (ids: ClaimId[]) => <ul>{ids.filter(shown).map(id => <li key={id}><Say id={id} lang={lang} /></li>)}</ul>;
+  return (
+    <section className="state"><div className="wrap">
+      <Head title="state-title" lang={lang} />
+      <div className="state-tested"><h3>{ui.tested}</h3>{list(["state-test-1", "state-test-2", "state-test-3"])}<p><a href={link("testing", lang)}>{ui.testing}</a></p></div>
+      <div className="state-open"><h3>{ui.open}</h3>{list(["state-open-1", "state-open-2", "state-open-3"])}<p><a href={link("patient-data", lang)}>{ui.table}</a></p></div>
+    </div></section>
+  );
+}
+
+const ANSWERS: ClaimId[] = ["q-store", "q-read", "q-wrong", "q-replace", "q-connect", "q-fail", "q-end", "q-open"];
+function Questions({ lang }: Props) {
+  return (
+    <section className="questions"><div className="wrap">
+      <Head title="q-title" lang={lang} />
+      <div>{ANSWERS.map((id, i) => shown(id) && <details key={id}><summary><h3>{UI[lang].questions[i]}</h3></summary><p><Say id={id} lang={lang} /></p></details>)}</div>
+    </div></section>
+  );
+}
+
+function Close({ lang }: Props) {
+  return (
+    <section className="close"><div className="wrap">
+      <h2><Say id="close-title" lang={lang} /></h2>
+      <div><p className="lead"><Say id="close-text" lang={lang} /></p><p><a className="button" href={link("demo", lang)}>{UI[lang].bookDemo}</a></p></div>
+    </div></section>
+  );
+}
+
+export function Home({ lang }: Props) {
+  return (
+    <>
+      <Hero lang={lang} />
+      <Problem lang={lang} />
+      <section className="filing-section"><div className="wrap"><Head title="filing-title" text="filing-text" lang={lang} /></div><Island name="filing" lang={lang} /></section>
+      <Decide lang={lang} /><Why lang={lang} /><System lang={lang} /><Place lang={lang} /><No lang={lang} /><State lang={lang} /><Questions lang={lang} /><Close lang={lang} />
+    </>
+  );
+}

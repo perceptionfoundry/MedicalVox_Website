@@ -16,3 +16,5 @@ npm run check && npm test          # first time: npx playwright install chromium
 | `HOST`, `PORT` | For `npm start`, which serves the built site |
 
 **Approve a statement:** in `src/content/claims.ts`, set `status: "approved"` after the regulatory lead has signed the wording. A production build fails until all needed statements are approved.
+
+**Change a sentence in Arabic, Urdu or Hindi:** the files in `public/fonts` hold only the letters used today. Make them again from the `@fontsource` packages with `pyftsubset`, otherwise new letters fall back to another font.

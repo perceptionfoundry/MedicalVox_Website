@@ -1,6 +1,7 @@
 import { renderToString } from "react-dom/server";
 import { Layout } from "./components/Layout";
-import { Home, NotFound, NotReady } from "./components/Pages";
+import { Home } from "./components/Home";
+import { NotFound, NotReady } from "./components/Pages";
 import { CLAIMS } from "./content/claims";
 import { LANGS, type Lang } from "./content/lang";
 import { PAGES, type Page } from "./content/pages";

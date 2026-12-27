@@ -93,7 +93,7 @@ test.describe("without JavaScript", () => {
   test("everything can be read", async ({ page }) => {
     await page.goto("/de/");
     await expect(page.getByRole("heading", { level: 1 })).toContainText("Unterschreiben Sie, was sich belegen lässt.");
-    await expect(page.getByText("Lunge beidseits frei.")).toBeVisible();
+    await expect(page.getByRole("button", { name: "Lunge beidseits frei." })).toBeVisible();
     await expect(page.getByText("Nein, keine Brustschmerzen.").first()).toBeAttached();
   });
 });
@@ -121,10 +121,12 @@ test("the language switch keeps the page, and the phone menu opens", async ({ pa
 });
 
 test("the home page stays small and still", async ({ page, request }) => {
-  await page.goto("/en/");
-  const scripts = await page.locator("script[src]").evaluateAll(s => s.map(x => x.getAttribute("src") as string));
+  const scripts: string[] = [];
+  page.on("request", r => { if (r.resourceType() === "script" || new URL(r.url()).pathname.endsWith(".js")) scripts.push(r.url()); });
+  await page.goto("/en/", { waitUntil: "networkidle" });
+  expect(scripts.length).toBeGreaterThan(0);
   let size = 0;
-  for (const src of scripts) size += brotliCompressSync(await (await request.get(src)).body()).length;
+  for (const src of new Set(scripts)) size += brotliCompressSync(await (await request.get(src)).body()).length;
   expect(size).toBeLessThanOrEqual(60 * 1024);
   const shift = await page.evaluate(() => new Promise<number>(done => { let sum = 0; new PerformanceObserver(l => { for (const e of l.getEntries()) sum += (e as unknown as { value: number }).value; }).observe({ type: "layout-shift", buffered: true }); setTimeout(() => done(sum), 1200); }));
   expect(shift).toBeLessThanOrEqual(0.05);
@@ -139,4 +141,95 @@ test("there is no dark mode, also on a device set to dark", async ({ page }) => 
   await page.reload();
   expect(await look()).toEqual(light);
   expect(await page.evaluate(() => getComputedStyle(document.documentElement).colorScheme)).toMatch(/only/);
+});
+
+const live = async (page: Page, name: string) => { const place = page.locator(`[data-island="${name}"]`); await place.scrollIntoViewIfNeeded(); await expect(place).toHaveAttribute("data-live", ""); return place; };
+
+test("signing needs a decision about the highlighted word first", async ({ page }) => {
+  await page.goto("/en/");
+  const piece = await live(page, "signature");
+  const sign = piece.getByRole("button", { name: "Sign as Dr Weber" });
+  await sign.click({ force: true });
+  await expect(piece.locator("[data-signed]")).toHaveCount(0);
+  await expect(piece.locator("mark")).toHaveText("Auscultation:");
+  await piece.getByRole("button", { name: "Use the spoken words" }).press("Enter");
+  await expect(piece.locator("mark")).toHaveCount(0);
+  await expect(piece.locator(".signing-text")).toHaveText("Lungs clear on both sides.");
+  await expect(sign).toBeFocused();
+  await page.keyboard.press("Enter");
+  await expect(piece.getByRole("status")).toHaveText("Signed by a doctor. Drafted with AI.");
+  await expect(piece.locator(".signing-log li")).toHaveText(["AI draft written", "Dr Weber changed the wording", "Dr Weber signed the note"]);
+  await piece.getByRole("button", { name: "Start again" }).click();
+  await expect(piece.locator("mark")).toHaveCount(1);
+});
+
+test("cutting the network and the hospital system loses nothing", async ({ page }) => {
+  await page.goto("/de/");
+  const piece = await live(page, "cut");
+  const network = piece.getByRole("switch", { name: "Netzwerk" }), system = piece.getByRole("switch", { name: "Krankenhaussystem" });
+  const bars = (i: number) => piece.locator(".cut-bars").nth(i).locator("[data-on]").count();
+  const before = await bars(0);
+  await network.press("Space");
+  await expect(network).toHaveAttribute("aria-checked", "false");
+  await expect.poll(() => bars(0)).toBeGreaterThan(before + 3);
+  expect(await bars(1)).toBe(before);
+  await expect(piece.getByRole("status")).toContainText("Nimmt weiter auf.");
+  await network.press("Space");
+  await expect.poll(async () => (await bars(1)) - (await bars(0))).toBe(0);
+  await system.click();
+  await expect(piece.locator("[data-waiting]")).toHaveCount(1);
+  await system.click();
+  await expect(piece.locator(".cut-note")).toHaveText(["Unterschriebene DokumentationAbgelegt, genau einmal."]);
+});
+
+test("the spoken lines are filed while scrolling, small talk is not", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/en/");
+  const piece = await live(page, "filing");
+  const seen = () => piece.locator("[data-to], [data-summary]").evaluateAll(l => l.map(e => Number(getComputedStyle(e).opacity)));
+  const at = (part: number) => page.evaluate(p => { const box = document.querySelector(".filing") as HTMLElement, stage = box.firstElementChild as HTMLElement; scrollTo(0, box.getBoundingClientRect().top + scrollY - parseFloat(getComputedStyle(stage).top) + (box.offsetHeight - stage.offsetHeight) * p); }, part);
+  await at(0); await expect.poll(seen).toEqual([0, 0, 0, 0, 0]);
+  await at(0.5); await expect.poll(async () => (await seen()).filter(v => v === 1).length).toBe(2);
+  await at(1); await expect.poll(seen).toEqual([1, 1, 1, 1, 1]);
+  await expect(piece.locator("[data-fly]")).toHaveCount(4);
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await at(0); await expect.poll(seen).toEqual([1, 1, 1, 1, 1]);
+});
+
+for (const js of [true, false]) test.describe(js ? "languages" : "languages without JavaScript", () => {
+  test.use({ javaScriptEnabled: js });
+  test("only German speech has a German record", async ({ page }) => {
+    for (const site of LANGS) {
+      await page.goto(`/${site}/`);
+      for (const spoken of ["ar", "ur", "hi", "de"]) {
+        await page.locator(`.no input[value="${spoken}"]`).check();
+        const pair = page.locator(".no-pair:visible");
+        await expect(pair).toHaveCount(1);
+        await expect(pair.locator(`.no-spoken [lang="${spoken}"] mark`)).toBeVisible();
+        await expect(pair.locator(".no-record .no-words")).toHaveAttribute("lang", spoken === "de" ? "de" : "en");
+        await expect(pair.locator(".no-record .no-words")).toHaveText(spoken === "de" ? "Keine Brustschmerzen" : "No chest pain");
+      }
+    }
+  });
+});
+
+test("the number of reasons in the headline is the number shown", async ({ page }) => {
+  await page.goto("/en/");
+  await expect(page.locator(".why h2")).toHaveText("Six reasons hospitals can check for themselves.");
+  await expect(page.locator(".why ol > li")).toHaveCount(6);
+});
+
+test("a click that comes before a piece has loaded is not lost", async ({ page }) => {
+  let release = () => {};
+  const held = new Promise<void>(done => { release = done; });
+  await page.route(/\/assets\/Signature-/, async route => { await held; await route.continue(); });
+  await page.goto("/en/");
+  const piece = page.locator('[data-island="signature"]');
+  await piece.scrollIntoViewIfNeeded();
+  const asked = page.waitForRequest(/\/assets\/Signature-/).catch(() => null);
+  await Promise.race([asked, page.waitForTimeout(500)]);
+  await piece.getByRole("button", { name: "Accept the wording" }).click();
+  await expect(piece).not.toHaveAttribute("data-live");
+  release();
+  await expect(piece.locator(".signing-log li")).toHaveText(["AI draft written", "Dr Weber accepted the wording"]);
 });
