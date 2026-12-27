@@ -338,7 +338,7 @@ Sampled from the logo, with darker steps so that text passes WCAG AA.
 | `draft` / `draft-tint` | `#7A4E00` / `#FFF1D2` | "AI draft" label only | 7.2 |
 | `error` | `#A8261C` | Form errors only | 7.1 |
 
-Proportions: about 70% white and paper, 20% the two tints, 8% ink, 2% saturated colour. Use one dark `ink` section on the home page (section 7, "Where it runs"). On `ink`, text is white, `voice` may be used for graphics and large text, and buttons are white with `ink` text. The logo never sits on `ink`. The site is light only, so set `color-scheme: light`.
+Proportions: about 70% white and paper, 20% the two tints, 8% ink, 2% saturated colour. Use one dark `ink` section on the home page (section 7, "Where it runs"). On `ink`, text is white, `voice` may be used for graphics and large text, and buttons are white with `ink` text. The logo never sits on `ink`. The site has no dark mode (owner, 27 December 2026): set `color-scheme: only light`, so that browsers do not darken it by themselves either.
 
 ### Type
 

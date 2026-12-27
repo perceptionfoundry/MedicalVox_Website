@@ -30,7 +30,7 @@ function html(page: Page | null, lang: Lang, settings: Settings, assets: Assets)
 <title>${escape(title)}</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="${escape(page?.description[lang] ?? ui.notFoundText)}">
-<meta name="color-scheme" content="light">
+<meta name="color-scheme" content="only light">
 ${staging || !page ? '<meta name="robots" content="noindex">\n' : ""}${page ? `<link rel="canonical" href="${settings.origin}${page.path[lang]}">
 ${LANGS.map(l => `<link rel="alternate" hreflang="${l}" href="${settings.origin}${page.path[l]}">`).join("\n")}
 <link rel="alternate" hreflang="x-default" href="${settings.origin}${page.path.en}">\n` : ""}<link rel="icon" href="/favicon.svg" type="image/svg+xml">

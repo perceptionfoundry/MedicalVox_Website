@@ -129,3 +129,14 @@ test("the home page stays small and still", async ({ page, request }) => {
   const shift = await page.evaluate(() => new Promise<number>(done => { let sum = 0; new PerformanceObserver(l => { for (const e of l.getEntries()) sum += (e as unknown as { value: number }).value; }).observe({ type: "layout-shift", buffered: true }); setTimeout(() => done(sum), 1200); }));
   expect(shift).toBeLessThanOrEqual(0.05);
 });
+
+test("there is no dark mode, also on a device set to dark", async ({ page }) => {
+  const look = () => page.evaluate(() => [...document.querySelectorAll("body, .top, .trace-said, .sheet, h1, .bottom")].map(el => { const s = getComputedStyle(el); return `${s.color} ${s.backgroundColor}`; }));
+  await page.emulateMedia({ colorScheme: "light" });
+  await page.goto("/en/");
+  const light = await look();
+  await page.emulateMedia({ colorScheme: "dark" });
+  await page.reload();
+  expect(await look()).toEqual(light);
+  expect(await page.evaluate(() => getComputedStyle(document.documentElement).colorScheme)).toMatch(/only/);
+});
