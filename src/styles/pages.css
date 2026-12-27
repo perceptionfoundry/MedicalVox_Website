@@ -36,6 +36,21 @@
   .visit > li { position: relative; display: grid; grid-template-columns: 7fr 5fr; gap: 24px 64px; padding: clamp(28px, 4vw, 52px) 0 clamp(28px, 4vw, 52px) 68px; align-items: center; }
   .visit::before { content: ""; position: absolute; left: calc(var(--gutter) + 13px); top: 40px; bottom: clamp(130px, 17vw, 250px); width: 5px; border-radius: 3px; background: linear-gradient(var(--voice), var(--thread-mid) 55%, var(--record)); }
   .visit > li::before { content: ""; position: absolute; left: 1px; top: 50%; width: 29px; height: 29px; margin-top: -15px; border-radius: 50%; background: radial-gradient(circle, var(--record) 0 5px, var(--sheet) 5.7px); border: 5px solid var(--record); }
+  /* The thread grows with the page: its tip is always three fifths down the window, and a step lights up as the tip passes it. */
+  @media screen and (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .visit::after { content: ""; position: absolute; z-index: -1; left: calc(var(--gutter) + 13px); top: 40px; bottom: clamp(130px, 17vw, 250px); width: 5px; border-radius: 3px; background: var(--hairline); }
+      .visit { isolation: isolate; }
+      .visit::before { animation: visit-grow linear both; animation-timeline: view(60% 40%); }
+      .visit > li::before { animation: visit-light linear both; animation-timeline: view(60% 40%); }
+    }
+  }
+  .marks { display: flex; flex-wrap: wrap; gap: 8px; }
+  .marks > span { display: inline-flex; align-items: center; gap: 8px; padding: 3px 12px 3px 10px; border-radius: var(--note); font-size: .9375rem; font-weight: 600; }
+  .marks > span::before { content: ""; width: 15px; height: 14px; }
+  .mark-ai { background: var(--voice-tint); color: var(--voice-text); } .mark-ai::before { background: linear-gradient(currentColor 0 0) 0 50% / 3px 6px, linear-gradient(currentColor 0 0) 6px 50% / 3px 14px, linear-gradient(currentColor 0 0) 12px 50% / 3px 9px; background-repeat: no-repeat; }
+  .mark-person { background: var(--record-tint); color: var(--record-text); } .marks > .mark-person::before { width: 14px; border: 3px solid currentColor; border-radius: 50%; }
+  .mark-auto { background: var(--paper); color: var(--muted); } .marks > .mark-auto::before { height: 3px; background: currentColor; }
   .visit h2 { font-size: clamp(1.5rem, 1.15rem + 1.3vw, 2.1rem); }
   .visit-text { display: grid; gap: 14px; max-width: 60ch; }
   .visit-who { color: var(--record-text); }
@@ -97,7 +112,7 @@
   @media (max-width: 53.75em) {
     .page-top, .two, .three, .tests, .form-page, .legal section { grid-template-columns: 1fr; }
     .visit > li { grid-template-columns: 1fr; padding-left: 46px; }
-    .visit::before { left: calc(var(--gutter) + 7px); }
+    .visit::before, .visit::after { left: calc(var(--gutter) + 7px) !important; }
     .visit > li::before { width: 19px; height: 19px; border-width: 4px; top: clamp(28px, 4vw, 52px); margin-top: 6px; }
     .screen { padding: 18px 16px; min-height: 0; border-radius: 20px; }
     .stack thead { display: none; } .stack tr { display: block; border-top: 1px solid var(--control); padding: 16px 0; }
@@ -114,6 +129,8 @@
   main > section, .page-top { padding: 0 0 7mm !important; background: none !important; }
   .wrap { padding-inline: 0 !important; }
   .page-top, .head { display: block !important; } h1 { font-size: 22pt !important; } h2 { font-size: 15pt !important; break-after: avoid; }
-  .place, .place .lead, .place a, .map li small, .map-outside p { color: #000 !important; } .map .map-site { border: 1px solid #000; }
+  .place, .place .lead, .place a, .map small, .map-outside p { color: #000 !important; } .map .map-site { border: 1px solid #000; }
   tr, .lines li, .map { break-inside: avoid; }
 }
+@keyframes visit-grow { from { clip-path: inset(0 -2px 100%); } to { clip-path: inset(0 -2px 0); } }
+@keyframes visit-light { from { border-color: var(--control); background: var(--sheet); } }

@@ -19,3 +19,5 @@ React 19, TypeScript, Vite 8. Pages are plain HTML from the build; React runs in
 **Changed on 27 December 2026 at the owner's wish:** Hindi is no longer mentioned on the site. In the languages section a thread carries the spoken words into the record, once when it comes on the screen and once for each language chosen.
 
 **Added on 27 December 2026 at the owner's wish:** the documents section on the home page (referral, letter to the GP, sick certificate, patient information). The hospital's own templates and design are not built in the engine yet and are marked "In development". Once they are, change `docs-design`, `s-design` and the letterhead in `Documents.tsx`.
+
+**Added on 27 December 2026 at the owner's wish:** four visuals that show the AI at work: the hero that listens, the data map in which data travels, the six reasons as tiles that can be used, and the thread on the Product page that grows with the scrolling. All are CSS; tests in `tests/visuals.spec.ts`. The eight new statements (`p-mark-*`, `why-way-*`, `why-switch-stay`, `why-switch-stop`) need sign-off. `flow-1` to `flow-3` are the old `d-flow` in three parts.

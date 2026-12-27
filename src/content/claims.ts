@@ -185,6 +185,31 @@ export const CLAIMS = {
     de: "Die Lizenz ist eine Datei in Ihrem Krankenhaus. Die Dokumentation bleibt auch nach Vertragsende lesbar.",
     source: "SPEC 4, The licence", state: "built", status: "needs-signoff",
   },
+  "why-way-rest": {
+    en: "Notes and letters arrive as PDF, notes also as FHIR. Your team programs against our description.",
+    de: "Dokumentation und Briefe kommen als PDF an, die Dokumentation auch als FHIR. Ihr Team programmiert nach unserer Beschreibung.",
+    source: "SPEC 4, In the hospital", state: "built", status: "needs-signoff",
+  },
+  "why-way-fhir": {
+    en: "Notes and letters arrive as PDF. Your team only sets it up.",
+    de: "Dokumentation und Briefe kommen als PDF an. Ihr Team richtet es nur ein.",
+    source: "SPEC 4, In the hospital", state: "built", status: "needs-signoff",
+  },
+  "why-way-hl7": {
+    en: "Notes and letters arrive as PDF, through your message server.",
+    de: "Dokumentation und Briefe kommen als PDF über Ihren Nachrichtenserver an.",
+    source: "SPEC 4, In the hospital", state: "built", status: "needs-signoff",
+  },
+  "why-switch-stay": {
+    en: "Reading, correcting, exporting, deleting: always possible",
+    de: "Lesen, korrigieren, exportieren, löschen: geht immer",
+    source: "SPEC 4, The licence", state: "built", status: "needs-signoff",
+  },
+  "why-switch-stop": {
+    en: "New consultations: stop after a transition period",
+    de: "Neue Gespräche: enden nach einer Übergangszeit",
+    source: "SPEC 4, The licence", state: "built", status: "needs-signoff",
+  },
   "system-title": {
     en: "Signed here. Filed in your system.",
     de: "Hier unterschrieben. In Ihrem System abgelegt.",

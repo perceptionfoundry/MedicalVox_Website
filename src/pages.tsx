@@ -47,6 +47,8 @@ function Product({ lang }: BodyProps) {
     <><h3>{t("Documents", "Dokumente")}</h3><ul className="rows">{[[t("Letter to the GP", "Brief an die Hausarztpraxis"), t("signed", "unterschrieben")], [t("Referral", "Überweisung"), w.draft], [t("Sick certificate", "Arbeitsunfähigkeits\u00adbescheinigung"), w.draft]].map(([k, v]) => <li key={k}>{k}<small>{v}</small></li>)}</ul></>,
     <><h3>{t("Hospital system", "Krankenhaussystem")}</h3><ul className="rows">{[[t("Note", "Dokumentation"), "PDF, FHIR"], [t("Letter to the GP", "Brief an die Hausarztpraxis"), "PDF"]].map(([k, v]) => <li key={k}>{k}<small>{v}</small></li>)}</ul></>,
   ];
+  /** What happens at each step: the text under "Who decides" says it in full. */
+  const marks: ("ai" | "person" | "auto")[][] = [["person"], ["person"], ["person", "ai"], ["ai"], ["person"], ["person"], ["ai", "person"], ["auto"]];
   return (
     <>
       <Top lang={lang} title="p-title" lead="p-lead"><p className="aside">{UI[lang].fictional}</p></Top>
@@ -55,7 +57,7 @@ function Product({ lang }: BodyProps) {
           const n = i + 1, id = (s: string) => `p${n}-${s}` as ClaimId;
           return (
             <li key={n} id={n === 7 ? "letters" : undefined}>
-              <div className="visit-text"><h2><Say id={id("t")} lang={lang} /></h2><p><Say id={id("x")} lang={lang} /></p><p className="visit-who"><b>{t("Who decides", "Wer entscheidet")}</b> <Say id={id("w")} lang={lang} /></p></div>
+              <div className="visit-text"><p className="marks">{marks[i]?.map(m => <span className={`mark-${m}`} key={m}><Say id={`p-mark-${m}`} lang={lang} /></span>)}</p><h2><Say id={id("t")} lang={lang} /></h2><p><Say id={id("x")} lang={lang} /></p><p className="visit-who"><b>{t("Who decides", "Wer entscheidet")}</b> <Say id={id("w")} lang={lang} /></p></div>
               <div className="screen" role="group" aria-label={t(`Example for step ${n}`, `Beispiel zu Schritt ${n}`)}>{screen}</div>
             </li>
           );
@@ -97,7 +99,7 @@ function PatientData({ lang }: BodyProps) {
   return (
     <>
       <Top lang={lang} title="d-title" lead="d-lead"><Island name="print" lang={lang} /></Top>
-      <section className="place"><div className="wrap"><div className="head"><h2>{t("Where the data goes", "Wohin die Daten gehen")}</h2></div><DataMap lang={lang} /><div className="facts"><p>{S("d-flow")}</p><p>{S("d-flow-2")}</p></div></div></section>
+      <section className="place"><div className="wrap"><div className="head"><h2>{t("Where the data goes", "Wohin die Daten gehen")}</h2></div><DataMap lang={lang} /><div className="facts"><p>{S("d-flow-2")}</p></div></div></section>
       <section><div className="wrap"><h2>{t("What is stored, where, and who can see it", "Was gespeichert wird, wo, und wer es sehen kann")}</h2>
         <Table caption={t("Data in MedicalVox", "Daten in MedicalVox")} columns={[{ head: t("Data", "Daten") }, { head: t("Where", "Wo") }, { head: t("Who", "Wer") }]} rows={[
           { head: t("Recording", "Aufnahme"), cells: [S("d-rec"), S("d-who")] },

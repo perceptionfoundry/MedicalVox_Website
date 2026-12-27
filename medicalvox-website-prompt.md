@@ -237,16 +237,16 @@ Also build a 404 page in both languages that links to the four main pages.
 | 10 | **Questions hospitals ask** | Eight real questions with short, direct answers: Where is the recording stored? Who can read a note? What happens if the AI is wrong? Does it replace our hospital system? Which systems can it connect to? What if the network, the AI server or our system fails? What happens to our records when the contract ends? What is not finished yet? | Same questions |
 | 11 | **Close** | "See it with a consultation of your own specialty." Book a demo. | „Sehen Sie es an einem Gespräch aus Ihrem Fachgebiet." |
 
-**The six reasons** (the USPs). Set them as a ledger: a numbered list with hairlines, the reason on the left in large type, and on the right the piece of interface or sentence that proves it. Not six cards with icons. Each links to the page with the detail. Never compare with others. Reasons 5 and 6 appear only once their claims are approved, so take the number in the headline from the content.
+**The six reasons** (the USPs). Set them as tiles of different widths that always fill their rows, each with a small piece of interface that proves the reason and that the visitor can use without script (owner's decision, 27 December 2026; it replaces the earlier ledger). Not six equal cards with icons. Each links to the page with the detail. Never compare with others. Reasons 5 and 6 appear only once their claims are approved, so take the number in the headline from the content.
 
 | # | Reason | German | Proof beside it |
 |---|---|---|---|
 | 1 | Every statement shows its source | Jede Aussage zeigt ihre Quelle | A line in the note with the spoken words and the time |
 | 2 | A doctor signs, always | Unterschrieben wird immer ärztlich | The highlighted AI words and the review list before signing |
 | 3 | Your data centre, your data | Ihr Rechenzentrum, Ihre Daten | A small plan: tablet, MedicalVox, AI server, hospital system, one border around all |
-| 4 | It speaks your system's language | Es spricht die Sprache Ihres Systems | REST, FHIR (ISiK), HL7 v2, with what goes in and out |
-| 5 | A failure does not cost a consultation | Ein Ausfall kostet kein Gespräch | Three lines: connection, AI server, hospital system, and what happens then |
-| 6 | No remote off switch | Kein Ausschalter von außen | "The licence is a file in your hospital. Records stay readable after the contract ends." |
+| 4 | It speaks your system's language | Es spricht die Sprache Ihres Systems | Choose REST, FHIR (ISiK) or HL7 v2 and see what arrives, with what goes in and out |
+| 5 | A failure does not cost a consultation | Ein Ausfall kostet kein Gespräch | Choose what fails: connection, AI server, hospital system. The broken link and what happens then |
+| 6 | No remote off switch | Kein Ausschalter von außen | "The licence is a file in your hospital. Records stay readable after the contract ends." Two bars pass the end of the contract: records go on, new consultations end |
 
 ### Product page
 
@@ -367,15 +367,19 @@ Proportions: about 70% white and paper, 20% the two tints, 8% ink, 2% saturated 
 
 ## 7. Motion
 
-Spend the effort on five set pieces and keep everything else still. Each one demonstrates a product fact.
+Spend the effort on the pieces below and keep everything else still. Each one demonstrates a product fact.
 
 | Set piece | What happens | What it proves |
 |---|---|---|
-| **The trace** (hero) | Choosing a line in the note swings the thread to the words and the moment in the recording. Draws once on load (900 ms), then moves in 380 ms. The summary line fans out into several threads | Every line has a source |
+| **The trace** (hero) | Choosing a line in the note swings the thread to the words and the moment in the recording. On load the AI is seen listening, once, in 4.6 s: the sound moves, the words appear with their speaker, small talk pales, each line of the note follows its words, then the thread is drawn. Choosing a line ends this at once; "Play again" repeats it. After that the thread moves in 380 ms. The summary line fans out into several threads | Every line has a source |
 | **The filing** (section 3) | While the reader scrolls, spoken lines leave the conversation and settle into the six sections. Small talk stays behind and fades. The tests section stays empty and says so | It structures speech and shows gaps |
 | **The signature** (section 4) | First the highlighted words: accept or change them. Then signing pulls the thread into a signature line. The label changes from "AI draft" to "Signed by a doctor. Drafted with AI." and an audit entry appears. Signing is not possible while a section is still an unaccepted AI draft | The doctor decides, and AI use stays visible |
 | **Cut the connection** (section 6) | Two real switches. **Network** off: the link breaks, the tablet says so and the waveform keeps growing; on: the backlog flows through and the note completes. **Hospital system** off: the signed note waits at the border; on: it is filed, once | A failure does not cost a consultation |
 | **The word "no"** (section 8) | Picking the patient's language changes the sentence and its script while the English record line stays the same. The negation is marked in every script. German is shown as its own pair, German speech to a German record. Use a view transition | Negations are checked |
+| **The data map** (section 7, Integration, Patient data) | Once when seen: sound travels from the tablet through MedicalVox to the AI server, text comes back, a signed sheet goes on to the hospital system. Nothing crosses the border. Numbers on the lines belong to three sentences below. "Play again" repeats it | The AI runs inside the hospital |
+| **The visit** (Product page) | The thread grows with the scrolling, its tip three fifths down the window, and lights each step as it passes. Every step is marked "The AI works", "A person decides" or "Runs by itself" | Who acts at each step |
+
+Colours keep their meaning in all of them: teal for speech and the AI's work on it, blue for the record and for people, amber only for "AI draft".
 
 **The hero's content.** A fictional visit, the same in every part of the site. Left, on the voice field: four spoken lines with speaker and time. Right, on the record field: the note as a sheet of paper. Between them the thread. On phones the note comes first and the chosen line's words open below it.
 

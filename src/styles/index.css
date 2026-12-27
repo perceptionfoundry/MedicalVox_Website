@@ -123,6 +123,32 @@
   .empty { color: var(--muted); padding: 9px 12px 9px 20px; min-height: 44px; }
   .here { display: none; }
 
+  .again { min-height: 44px; padding: 0; border: 0; background: none; color: var(--record-text); font: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; cursor: pointer; }
+  .again:hover { text-decoration-thickness: 2px; }
+  .hero-foot { align-items: center; }
+  @media (scripting: none), (prefers-reduced-motion: reduce), print { .again { display: none; } }
+
+  /* The AI listens: the sound moves, the words appear, small talk pales, each line of the note follows its words, then the thread is drawn.
+     Once, 4.6 s in all. data-wait (client.tsx, Trace.tsx) shows the finished picture at once. */
+  @media (prefers-reduced-motion: no-preference) {
+    .hero:not([data-wait]) {
+      .trace-said li:nth-child(1) { --at: .2s; } .trace-said li:nth-child(2) { --at: .7s; } .trace-said li:nth-child(3) { --at: 1.2s; } .trace-said li:nth-child(4) { --at: 1.7s; } .trace-said li:nth-child(5) { --at: 2.2s; }
+      .wave rect { animation: trace-sound .6s var(--at) ease-in-out both; transform-box: fill-box; transform-origin: right; }
+      .wave rect:nth-child(3n+1) { animation-duration: .8s; } .wave rect:nth-child(3n+2) { animation-duration: .5s; }
+      .who { animation: no-write .25s var(--at) ease-out both; }
+      .words { animation: no-write .5s calc(var(--at) + .1s) ease-out both; }
+      [data-small-talk] .words q { animation: trace-pale .5s 1.1s both; }
+      [data-small-talk] .aside { animation: no-write .3s 1.3s ease-out both; }
+      .note-section :is(button, .empty) { animation: no-write .45s 2.6s ease-out both; }
+      .note-section [data-line="n-cough"] { animation-delay: 1.3s; } .note-section [data-line="n-chest"] { animation-delay: 1.8s; } .note-section [data-line="n-lungs"] { animation-delay: 2.3s; } .note-section [data-line="n-rest"] { animation-delay: 2.8s; } .note-section [data-line="n-summary"] { animation-delay: 3.2s; }
+      [data-on] .words q { animation: trace-unmarked .3s 3.6s backwards; }
+      [data-on] > .wave { animation: trace-quiet .3s 3.6s backwards; }
+      .note-section [aria-pressed="true"]::before { animation: trace-in .3s 4.2s both; }
+      .trace-thread path { animation: trace-draw .8s 3.6s cubic-bezier(.3, 0, .2, 1) backwards; }
+      .trace-thread g { animation: trace-in .3s 4.3s both; }
+    }
+  }
+
   @media (max-width: 53.75em) {
     .hero-head { grid-template-columns: 1fr; }
     .hint { margin-left: 0; }
@@ -139,6 +165,12 @@
   }
   @media print { .top nav, .tools, .trace-thread { display: none; } }
 }
+@keyframes trace-sound { 0% { transform: scaleX(.12); } 35% { transform: scaleX(1.15); } 65% { transform: scaleX(.55); } }
+@keyframes trace-in { from { opacity: 0; } }
+@keyframes trace-pale { from { color: var(--ink); } }
+@keyframes trace-unmarked { from { background-color: transparent; box-shadow: 0 0 0 4px transparent; } }
+@keyframes trace-quiet { from { fill: var(--control); opacity: .55; } }
+@keyframes trace-draw { from { stroke-dasharray: 1 1.1; stroke-dashoffset: 1.05; } to { stroke-dasharray: 1 1.1; stroke-dashoffset: 0; } }
 @media (prefers-reduced-motion: reduce) { *, ::before, ::after { transition-duration: 0s !important; animation-duration: 0s !important; } }
 
 @media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }

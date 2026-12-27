@@ -32,10 +32,16 @@ for (const place of document.querySelectorAll<HTMLElement>("[data-island]")) {
   if (place.dataset.island === "trace") start(place, Trace); else near.observe(place);
 }
 
-// The documents and the languages play once when they are on the screen, and again for each choice (home.css).
+// These play once when they are on the screen (home.css). data-wait holds them still: nothing moves yet.
+// They start when their upper edge has come a third up the window. A share of their height is never reached on a low screen.
 const seen = new IntersectionObserver(entries => {
   for (const { isIntersecting, target } of entries) if (isIntersecting) { target.removeAttribute("data-wait"); seen.unobserve(target); }
-}, { threshold: .35 });
-for (const stage of document.querySelectorAll(".docs-stage, .no-stage")) {
-  if (stage.getBoundingClientRect().top > innerHeight) { stage.setAttribute("data-wait", ""); seen.observe(stage); }
+}, { rootMargin: "0px 0px -35%" });
+for (const stage of document.querySelectorAll(".docs-stage, .no-stage, .map, .proof-end")) {
+  if (stage.getBoundingClientRect().bottom > innerHeight) { stage.setAttribute("data-wait", ""); seen.observe(stage); }
 }
+
+addEventListener("click", e => {
+  const stage = (e.target as Element).closest(".again")?.closest<HTMLElement>(".hero, .map");
+  if (stage) { stage.setAttribute("data-wait", ""); void stage.offsetWidth; stage.removeAttribute("data-wait"); }
+});

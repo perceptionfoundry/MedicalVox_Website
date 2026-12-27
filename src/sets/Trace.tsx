@@ -7,7 +7,6 @@ const LINES = NOTE.flatMap(section => section.lines);
 const THREADS = Math.max(...LINES.map(line => line.from.length));
 const FIRST = "n-chest";
 const SWING = 380;
-const DRAW = 900;
 /** Fixed, because useId differs between the built page and the browser when only a part of the page runs React. */
 const gradient = "trace";
 const useBeforePaint = typeof window === "undefined" ? useEffect : useLayoutEffect;
@@ -75,15 +74,8 @@ export function Trace({ lang }: { lang: Lang }) {
 
     const place = measure(), before = shown.current;
     cancelAnimationFrame(frame.current);
-    if (!place || still.matches) settle();
-    else if (!before) {
-      settle();
-      for (const path of paths) {
-        const length = path.getTotalLength();
-        path.animate([{ strokeDasharray: `${length}`, strokeDashoffset: length }, { strokeDasharray: `${length}`, strokeDashoffset: 0 }], { duration: DRAW, easing: "cubic-bezier(.3,0,.2,1)" });
-      }
-      ring?.animate([{ opacity: 0 }, { opacity: 0, offset: 0.8 }, { opacity: 1 }], { duration: DRAW });
-    } else {
+    if (!place || !before || still.matches) settle(); // the first drawing is in index.css
+    else {
       art.removeAttribute("data-off");
       const began = performance.now();
       const step = (time: number) => {
@@ -118,7 +110,7 @@ export function Trace({ lang }: { lang: Lang }) {
             <stop offset="0" className="stop-voice" /><stop offset=".55" className="stop-mid" /><stop offset="1" className="stop-record" />
           </linearGradient>
         </defs>
-        {Array.from({ length: THREADS }, (_, i) => <path key={i} stroke={`url(#${gradient})`} />)}
+        {Array.from({ length: THREADS }, (_, i) => <path key={i} pathLength={1} stroke={`url(#${gradient})`} />)}
         <g><circle r="9" className="ring" /><circle r="3.6" className="dot" /></g>
       </svg>
 
@@ -150,7 +142,7 @@ export function Trace({ lang }: { lang: Lang }) {
                 <ul>
                   {section.lines.map(item => (
                     <li key={item.id}>
-                      <button type="button" data-line={item.id} aria-pressed={item.id === chosen} onClick={() => { choose(item.id); touch(true); }}>
+                      <button type="button" data-line={item.id} aria-pressed={item.id === chosen} onClick={() => { root.current?.closest(".hero")?.setAttribute("data-wait", ""); choose(item.id); touch(true); }}>
                         {item.text[lang]}
                       </button>
                       {item.id === chosen && <div className="here" aria-hidden="true">{item.from.map(id => <p key={id}>{quote(id)}</p>)}</div>}

@@ -31,7 +31,7 @@ function Hero({ lang }: Props) {
       </div>
       <p className="hint"><Say id="trace-intro" lang={lang} /></p>
       <Island name="trace" lang={lang} />
-      <div className="wrap hero-foot"><p>{ui.fictional}</p></div>
+      <div className="wrap hero-foot"><p>{ui.fictional}</p><button type="button" className="again">{ui.again}</button></div>
     </div>
   );
 }
@@ -50,16 +50,31 @@ function Decide({ lang }: Props) {
   return <section className="decide"><div className="wrap"><Head title="decide-title" text="decide-text" lang={lang} /><Island name="signature" lang={lang} /></div></section>;
 }
 
+/** One of several answers at a time. Works without script: the radio buttons choose (see .choice in home.css). */
+function Choice({ name, legend, options, lang }: Props & { name: string; legend: string; options: { label: string; claim: ClaimId; cut?: [string, string] }[] }) {
+  const ready = options.filter(o => shown(o.claim));
+  return (
+    <div className="choice">
+      <fieldset><legend className="sr">{legend}</legend>
+        {ready.map((o, i) => <label key={o.claim}><input type="radio" name={name} value={o.claim} defaultChecked={i === 0} /><span>{o.label}</span></label>)}
+      </fieldset>
+      <div role="status">{ready.map(o => <div key={o.claim}><p><Say id={o.claim} lang={lang} /></p>{o.cut && <div className="proof-cut" aria-hidden="true"><span>{o.cut[0]}</span><i /><span>{o.cut[1]}</span></div>}</div>)}</div>
+    </div>
+  );
+}
+
 function Why({ lang }: Props) {
   const ui = UI[lang], w = ui.why, place = ui.place;
   const spoken = SPOKEN.find(s => s.id === "chest"), line = NOTE[0]?.lines[1];
   const reasons: { id: ClaimId; needs?: ClaimId; page: string; proof: ReactNode }[] = [
-    { id: "why-source", needs: "why-source-text", page: "product", proof: <div className="proof-source"><p className="proof-note">{line?.text[lang]}</p><p className="proof-said">{spoken && <>{WORDS[lang][spoken.who]} {spoken.time} <q>{spoken.text[lang]}</q></>}</p></div> },
+    { id: "why-source", needs: "why-source-text", page: "product", proof: <details className="proof-source"><summary>{line?.text[lang]}</summary><p className="proof-said">{spoken && <>{WORDS[lang][spoken.who]} {spoken.time} <q>{spoken.text[lang]}</q></>}</p></details> },
     { id: "why-sign", needs: "why-sign-text", page: "product", proof: <div className="proof-list"><h4>{w.check}</h4><ul>{w.checks.map(c => <li key={c}>{c}</li>)}</ul></div> },
     { id: "why-place", needs: "why-place-text", page: "patient-data", proof: <ul className="proof-place">{[place.tablet, place.site, place.ai, place.system].map(p => <li key={p}>{p}</li>)}</ul> },
-    { id: "why-system", needs: "why-system-text", page: "integration", proof: <div className="proof-system"><p>REST</p><p>FHIR (ISiK)</p><p>HL7 v2</p><dl><dt>{w.inTitle}</dt><dd>{w.in}</dd><dt>{w.outTitle}</dt><dd>{w.out}</dd></dl></div> },
-    { id: "why-failure", page: "integration", proof: <dl className="proof-failure">{([["network", "why-failure-net"], ["ai", "why-failure-ai"], ["his", "why-failure-his"]] as const).filter(([, c]) => shown(c)).map(([k, c]) => <div key={k}><dt>{w[k]}</dt><dd><Say id={c} lang={lang} /></dd></div>)}</dl> },
-    { id: "why-switch", needs: "why-switch-text", page: "integration", proof: null },
+    { id: "why-system", needs: "why-system-text", page: "integration", proof: <>
+      <Choice name="way" legend={w.ways} lang={lang} options={[{ label: "REST", claim: "why-way-rest" }, { label: "FHIR (ISiK)", claim: "why-way-fhir" }, { label: "HL7 v2", claim: "why-way-hl7" }]} />
+      <dl className="proof-system"><dt>{w.inTitle}</dt><dd>{w.in}</dd><dt>{w.outTitle}</dt><dd>{w.out}</dd></dl></> },
+    { id: "why-failure", page: "integration", proof: <Choice name="failure" legend={w.failures} lang={lang} options={[{ label: w.network, claim: "why-failure-net", cut: [place.tablet, place.site] }, { label: w.ai, claim: "why-failure-ai", cut: [place.site, place.ai] }, { label: w.his, claim: "why-failure-his", cut: [place.site, place.system] }]} /> },
+    { id: "why-switch", needs: "why-switch-text", page: "integration", proof: <div className="proof-end"><p className="proof-ends">{w.ends}</p><p><Say id="why-switch-stay" lang={lang} /></p><p><Say id="why-switch-stop" lang={lang} /></p></div> },
   ];
   const ready = reasons.filter(r => shown(r.id) && (!r.needs || shown(r.needs)));
   return (
@@ -67,10 +82,11 @@ function Why({ lang }: Props) {
       <div className="head"><h2>{w.counts[ready.length]} <Say id="why-title" lang={lang} /></h2></div>
       <ol>
         {ready.map(r => (
-          <li key={r.id}>
+          <li key={r.id} data-reason={r.id}>
             <h3><Say id={r.id} lang={lang} /></h3>
-            <div>{r.needs && <p><Say id={r.needs} lang={lang} /></p>}{r.proof}
-              <p><a href={link(r.page, lang)}>{w.more}<span className="sr">: <Say id={r.id} lang={lang} /></span></a></p></div>
+            {r.needs && <p><Say id={r.needs} lang={lang} /></p>}
+            {r.proof}
+            <p className="why-more"><a href={link(r.page, lang)}>{w.more}<span className="sr">: <Say id={r.id} lang={lang} /></span></a></p>
           </li>
         ))}
       </ol>

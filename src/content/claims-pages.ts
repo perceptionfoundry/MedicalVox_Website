@@ -15,6 +15,9 @@ export const PAGE_CLAIMS = {
   // Product
   "p-title": open(visit, "built", "One visit, from today’s list to the signed note.", "Ein Besuch, von der Tagesliste bis zur unterschriebenen Dokumentation."),
   "p-lead": open(visit, "built", "Eight steps. At each one you see what the AI does and who decides.", "Acht Schritte. Bei jedem sehen Sie, was die KI tut und wer entscheidet."),
+  "p-mark-ai": open(visit, "built", "The AI works", "Die KI arbeitet"),
+  "p-mark-person": open(visit, "built", "A person decides", "Ein Mensch entscheidet"),
+  "p-mark-auto": open(hospital, "built", "Runs by itself", "Läuft von selbst"),
   "p1-t": open(hospital, "built", "The patient is already on the list", "Der Name steht schon auf der Liste"),
   "p1-x": open(hospital, "built", "Today’s visits come from your hospital’s own system. Nobody types the patient’s data again.", "Die Besuche des Tages kommen aus Ihrem Krankenhaussystem. Niemand tippt Patientendaten noch einmal ab."),
   "p1-w": open(hospital, "built", "The doctor chooses the visit.", "Die Ärztin oder der Arzt wählt den Besuch."),
@@ -71,7 +74,9 @@ export const PAGE_CLAIMS = {
   // Patient data
   "d-title": open(control, "built", "Patient data stays on infrastructure your hospital controls.", "Patientendaten bleiben auf Infrastruktur unter der Kontrolle Ihres Krankenhauses."),
   "d-lead": open("4, Approved phrases", "built", "Designed for EU data protection. This page is written for the person whose job is to find the gap in it.", "Entwickelt für den Datenschutz in der EU. Diese Seite ist für die Person geschrieben, deren Aufgabe es ist, die Lücke zu finden."),
-  "d-flow": open("5, Patient data page", "built", "The tablet sends sound to MedicalVox. MedicalVox sends sound and text to the AI server and gets text back. Your hospital’s system receives signed documents only.", "Das Tablet sendet Ton an MedicalVox. MedicalVox sendet Ton und Text an den KI-Server und erhält Text zurück. Ihr Krankenhaussystem bekommt nur Unterschriebenes."),
+  "flow-1": open("5, Patient data page", "built", "The tablet sends sound to MedicalVox.", "Das Tablet sendet Ton an MedicalVox."),
+  "flow-2": open("5, Patient data page", "built", "MedicalVox sends sound and text to the AI server and gets text back.", "MedicalVox sendet Ton und Text an den KI-Server und erhält Text zurück."),
+  "flow-3": open("5, Patient data page", "built", "Your hospital’s system receives signed documents only.", "Ihr Krankenhaussystem bekommt nur Unterschriebenes."),
   "d-flow-2": open("5, Patient data page", "built", "The connections are encrypted. Nothing goes to MedicalVox, the company, and no outside AI provider is used.", "Die Verbindungen sind verschlüsselt. An das Unternehmen MedicalVox geht nichts, und ein externer KI-Anbieter ist nicht beteiligt."),
   "d-rec": open(control, "built", "Your hospital’s own storage, encrypted", "Im eigenen Speicher Ihres Krankenhauses, verschlüsselt"),
   "d-note": open(hospital, "built", "Your hospital’s own database. Signed documents also in your hospital’s system", "In der eigenen Datenbank Ihres Krankenhauses. Unterschriebenes auch in Ihrem Krankenhaussystem"),
