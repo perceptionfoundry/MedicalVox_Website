@@ -6,7 +6,7 @@ React 19, TypeScript, Vite 8. Pages are plain HTML from the build; React runs in
 |---|---|---|
 | 1, 2 | Project, tokens, header, footer, claims system, checks, hero | Built, look approved by the owner on 27 December 2026 |
 | 3 | Home page: the other ten sections, four set pieces | Built, texts await sign-off |
-| 4 | Other pages, demo and contact forms, way to the portal | Open. Pages exist as marked placeholders on staging |
+| 4 | Other pages, demo and contact forms, way to the portal | Built. Texts await sign-off, `[OWNER: ...]` marks what is missing, mail is tested with a pretend server only |
 | 5 | Lighthouse, share images, JSON-LD, `security.txt`, Docker image | Open |
 | 6 | Review against `SPEC.md` | Open |
 

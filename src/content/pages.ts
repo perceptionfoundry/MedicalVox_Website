@@ -5,12 +5,10 @@ export interface Page {
   path: Text;
   title: Text;
   description: Text;
-  /** false: not built yet. Staging shows a plain note, production leaves the page out. */
-  ready: boolean;
 }
 
-const page = (id: string, path: [string, string], title: [string, string], description: [string, string], ready = false): Page => ({
-  id, ready,
+const page = (id: string, path: [string, string], title: [string, string], description: [string, string]): Page => ({
+  id,
   path: { en: `/en/${path[0]}`, de: `/de/${path[1]}` },
   title: { en: title[0], de: title[1] },
   description: { en: description[0], de: description[1] },
@@ -19,7 +17,7 @@ const page = (id: string, path: [string, string], title: [string, string], descr
 export const PAGES = [
   page("home", ["", ""], ["Clinical notes you can trace back", "Dokumentation, die sich belegen lässt"],
     ["MedicalVox drafts the clinical note from the conversation between doctor and patient. A doctor checks and signs it.",
-     "MedicalVox entwirft die ärztliche Dokumentation aus dem Gespräch. Ärztinnen und Ärzte prüfen und unterschreiben sie."], true),
+     "MedicalVox entwirft die ärztliche Dokumentation aus dem Gespräch. Ärztinnen und Ärzte prüfen und unterschreiben sie."]),
   page("product", ["product", "produkt"], ["Product", "Produkt"],
     ["One visit from today’s list to the signed note.", "Ein Besuch, von der Tagesliste bis zur unterschriebenen Dokumentation."]),
   page("integration", ["integration", "integration"], ["Integration", "Integration"],

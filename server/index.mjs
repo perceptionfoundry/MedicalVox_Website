@@ -3,6 +3,7 @@ import { createServer } from "node:http";
 import { readFile } from "node:fs/promises";
 import { extname, resolve, sep } from "node:path";
 import { brotliCompressSync, constants } from "node:zlib";
+import { submit } from "./forms.mjs";
 
 const root = resolve(import.meta.dirname, "../dist");
 const TYPES = { ".html": "text/html; charset=utf-8", ".css": "text/css; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".svg": "image/svg+xml", ".png": "image/png", ".woff2": "font/woff2", ".xml": "application/xml; charset=utf-8", ".txt": "text/plain; charset=utf-8" };
@@ -24,6 +25,31 @@ export function preferred(header = "") {
   }).filter(p => ["en", "de"].includes(p.lang) && p.q > 0).sort((a, b) => b.q - a.q)[0]?.lang ?? "en";
 }
 
+const MAX_FORM = 24_000;
+const receive = async request => {
+  const parts = []; let size = 0;
+  for await (const part of request) { size += part.length; if (size > MAX_FORM) return null; parts.push(part); }
+  return Buffer.concat(parts).toString("utf8");
+};
+/** Behind our own proxy the last address in the list is the one it saw. */
+const visitor = request => (process.env.TRUST_PROXY === "1" && request.headers["x-forwarded-for"]?.split(",").at(-1)?.trim()) || request.socket.remoteAddress;
+
+/** With script the answer is JSON; without, the visitor is sent back to the page, which shows the result. */
+async function form(name, request, send) {
+  const site = request.headers["sec-fetch-site"], origin = request.headers.origin;
+  if ((site && site !== "same-origin") || (origin && URL.parse(origin)?.host !== request.headers.host)) return send(403, {});
+  const type = request.headers["content-type"]?.split(";")[0], json = type === "application/json";
+  if (!json && type !== "application/x-www-form-urlencoded") return send(415, {});
+  const text = await receive(request);
+  if (text === null) return send(413, { Connection: "close" });
+  let fields;
+  try { fields = json ? JSON.parse(text) : Object.fromEntries(new URLSearchParams(text)); } catch { return send(400, {}); }
+  const { status, body } = await submit(name, fields, visitor(request));
+  if (json) return send(status, { "Content-Type": "application/json", "Cache-Control": "no-store" }, JSON.stringify(body));
+  const lang = fields.lang === "de" ? "de" : "en", page = name === "demo" ? "demo" : lang === "de" ? "kontakt" : "contact";
+  send(303, { Location: `/${lang}/${page}#${body.result === "sent" ? "sent" : "failed"}`, "Cache-Control": "no-store" });
+}
+
 const read = async path => {
   const file = resolve(root, "." + path);
   if (!file.startsWith(root + sep)) return null;
@@ -33,6 +59,8 @@ const read = async path => {
 export const server = createServer(async (request, response) => {
   const send = (status, headers, body) => { response.writeHead(status, { ...HEADERS, ...headers }); response.end(request.method === "HEAD" ? undefined : body); };
   try {
+    const name = request.method === "POST" && request.url.match(/^\/api\/(demo|contact)$/)?.[1];
+    if (name) return await form(name, request, send);
     if (!["GET", "HEAD"].includes(request.method)) return send(405, { Allow: "GET, HEAD" });
     let path;
     try { path = decodeURIComponent(new URL(request.url, "http://site").pathname); } catch { return send(400, {}); }

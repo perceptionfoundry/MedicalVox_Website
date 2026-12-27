@@ -1,7 +1,8 @@
 import { renderToString } from "react-dom/server";
 import { Layout } from "./components/Layout";
 import { Home } from "./components/Home";
-import { NotFound, NotReady } from "./components/Pages";
+import { NotFound } from "./components/NotFound";
+import { BODIES } from "./pages";
 import { CLAIMS } from "./content/claims";
 import { LANGS, type Lang } from "./content/lang";
 import { PAGES, type Page } from "./content/pages";
@@ -14,7 +15,9 @@ const escape = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").rep
 
 function body(page: Page | null, lang: Lang, settings: Settings) {
   const portal = settings.mode === "staging" || settings.portalUrl !== "";
-  const inner = !page ? <NotFound lang={lang} /> : page.id === "home" ? <Home lang={lang} /> : <NotReady page={page} lang={lang} />;
+  const Body = page && (page.id === "home" ? Home : BODIES[page.id]);
+  if (page && !Body) throw new Error(`no content for ${page.id}`);
+  const inner = Body ? <Body lang={lang} portalUrl={settings.portalUrl} /> : <NotFound lang={lang} />;
   return renderToString(<Layout page={page} lang={lang} portal={portal}>{inner}</Layout>);
 }
 
@@ -46,7 +49,7 @@ ${island ? `<script type="module" src="${assets.js}"></script>\n` : ""}</head>
 /** Every file of the site: address on disk, and content. */
 export function site(settings: Settings, assets: Assets): { file: string; html: string }[] {
   const production = settings.mode === "production";
-  const pages = PAGES.filter(p => !production || (p.ready && (p.id !== "portal" || settings.portalUrl !== "")));
+  const pages = PAGES.filter(p => !production || p.id !== "portal" || settings.portalUrl !== "");
   return LANGS.flatMap(lang => [
     ...pages.map(page => ({ file: `${page.path[lang].replace(/\/$/, "/index").slice(1)}.html`, html: html(page, lang, settings, assets) })),
     { file: `${lang}/404.html`, html: html(null, lang, settings, assets) },

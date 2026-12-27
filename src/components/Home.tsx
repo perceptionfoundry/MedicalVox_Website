@@ -5,6 +5,7 @@ import { link } from "../content/pages";
 import { UI } from "../content/ui";
 import { NOTE, SPOKEN } from "../content/visit";
 import { WORDS } from "../content/visit-words";
+import { DataMap } from "./DataMap";
 import { Island } from "./Island";
 import { Say } from "./Say";
 
@@ -86,23 +87,11 @@ function System({ lang }: Props) {
 }
 
 function Place({ lang }: Props) {
-  const ui = UI[lang], p = ui.place;
+  const ui = UI[lang];
   return (
     <section className="place"><div className="wrap">
       <Head title="place-title" text="place-text" lang={lang} />
-      <div className="map">
-        <div className="map-border">
-          <h3>{p.border}</h3>
-          <ul>
-            <li className="map-tablet">{p.tablet}<small>{p.sound}</small></li>
-            <li className="map-site">{p.site}</li>
-            <li className="map-ai">{p.ai}<small>{p.soundText}</small></li>
-            <li className="map-storage">{p.storage}</li>
-            <li className="map-system">{p.system}<small>{p.signed}</small></li>
-          </ul>
-        </div>
-        <div className="map-outside"><h3>{p.outside}</h3><p>{p.none}</p></div>
-      </div>
+      <DataMap lang={lang} />
       <ul className="facts">{(["place-own", "place-encrypted", "place-none"] as const).filter(shown).map(id => <li key={id}><Say id={id} lang={lang} /></li>)}</ul>
       <p className="after"><a href={link("patient-data", lang)}>{ui.patientData}</a></p>
     </div></section>

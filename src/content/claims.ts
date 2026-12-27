@@ -1,3 +1,4 @@
+import { PAGE_CLAIMS } from "./claims-pages";
 import type { Text } from "./lang";
 
 /**
@@ -13,6 +14,7 @@ export interface Claim extends Text {
 }
 
 export const CLAIMS = {
+  ...PAGE_CLAIMS,
   "hero-title": {
     en: "Talk to your patient. Sign a note you can trace back.",
     de: "Sprechen Sie mit Ihren Patienten. Unterschreiben Sie, was sich belegen lässt.",

@@ -2,7 +2,7 @@
 
 
 1. **Logo as SVG**, if there is one. The PNG is in `brand/` and in use
-2. **The hero**: designed new, because the reference file was missing. Needs approval
+2. ~~The hero~~: designed new, approved on 27 December 2026
 3. **Domain**, and whether the portal will be `portal.<domain>`
 4. Demo inbox, contact and support addresses, SMTP access, EU host
 5. Operator details for the Impressum, and an EU representative if one is needed. Internal papers name "Perception Tech" as the maker: confirm the legal name and how it may be shown
@@ -20,3 +20,5 @@ Then, in any order:
 - Confirmation that the product itself shows the "AI draft" label, as the demo does
 - Native-speaker review of the German, Arabic, Urdu and Hindi text
 - Optional: tablet screenshots with fictional patients, and a role-played demo recording with the speakers' consent
+- For the legal pages: a lawyer's wording for the legal basis, retention of requests and rights, and which logs the host keeps
+- Independent security review: the state, for the table on the patient data page

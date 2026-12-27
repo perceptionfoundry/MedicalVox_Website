@@ -8,8 +8,7 @@ const en = {
   bookDemo: "Book a demo", seeProduct: "See the whole visit",
   fictional: "Fictional consultation, shown for illustration.",
   noCookies: "This website sets no cookies and tracks nobody.",
-  notReady: "This page is built in the next step.",
-  staging: (open: number) => `Staging build. ${open} statements on this page still need sign-off.`,
+  staging: (open: number) => `Staging build. ${open === 1 ? "1 statement on this page still needs" : `${open} statements on this page still need`} sign-off.`,
   showOpen: "Mark them",
   sourceLabel: "Source", survey: "Marburger Bund, MB-Monitor 2024, 9,649 respondents (German, PDF)",
   why: {
@@ -34,8 +33,7 @@ const de: Ui = {
   bookDemo: "Demo vereinbaren", seeProduct: "Den ganzen Besuch ansehen",
   fictional: "Erfundenes Gespräch, nur zur Veranschaulichung.",
   noCookies: "Diese Website setzt keine Cookies und verfolgt niemanden.",
-  notReady: "Diese Seite entsteht im nächsten Schritt.",
-  staging: open => `Testfassung. ${open} Aussagen auf dieser Seite sind noch nicht freigegeben.`,
+  staging: open => `Testfassung. ${open === 1 ? "1 Aussage auf dieser Seite ist" : `${open} Aussagen auf dieser Seite sind`} noch nicht freigegeben.`,
   showOpen: "Markieren",
   sourceLabel: "Quelle", survey: "Marburger Bund, MB-Monitor 2024, 9.649 Befragte (PDF)",
   why: {
