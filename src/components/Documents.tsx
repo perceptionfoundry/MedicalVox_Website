@@ -53,7 +53,7 @@ export function Documents({ lang }: { lang: Lang }) {
           );
         })}
       </div>
-      <ul className="docs-facts">{(["docs-more", "docs-kept", "docs-design"] as const).filter(shown).map(id => <li key={id}><Say id={id} lang={lang} /></li>)}</ul>
+      <ul className="docs-facts">{(["docs-more", "docs-kept", "docs-design", "docs-approve"] as const).filter(shown).map(id => <li key={id}><Say id={id} lang={lang} /></li>)}</ul>
       <p className="after"><a href={`${link("product", lang)}#letters`}>{ui.more}</a></p>
     </div></section>
   );

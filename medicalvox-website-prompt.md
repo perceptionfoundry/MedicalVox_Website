@@ -93,6 +93,7 @@ These rules have no exceptions. MedicalVox is not certified yet, no hospital use
 | What a conversation cannot supply, such as addressee or dates, is entered by the doctor. Each document is signed by a doctor, versioned, and goes to the hospital's system | Built |
 | The sick certificate is not Germany's electronic sick note (eAU). Say so beside it | Built |
 | The hospital's own design (its letter paper as PDF, or logo, address, footer and one colour), our documents adapted and documents of its own. Tested with two invented hospitals, not yet with a real one's letter paper. One design per hospital | Built |
+| A page in the browser, at the hospital, where IT prepares these documents. The AI drafts one from a description or an old letter and tries it with invented patients. Nothing is used before a doctor, never the person who prepared it, has approved it. Tested with invented data and a played AI, not yet with a real hospital | Built |
 
 **Languages.** Be exact here, because this is easy to overstate:
 

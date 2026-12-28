@@ -110,6 +110,11 @@ export const CLAIMS = {
     de: "Dokumente tragen die Gestaltung Ihres Krankenhauses: Ihr Briefpapier oder Ihr Logo, Ihre Adresse und eine Farbe. Sie können unsere Dokumente anpassen und eigene ergänzen.",
     source: "SPEC 4, Documents", state: "built", status: "needs-signoff",
   },
+  "docs-approve": {
+    en: "Your IT prepares the documents in the browser. The AI can draft them from a description or an old letter, and none is used before a doctor has approved it.",
+    de: "Ihre IT bereitet die Dokumente im Browser vor. Die KI kann sie aus einer Beschreibung oder einem alten Brief entwerfen, und keines wird verwendet, bevor es ärztlich freigegeben ist.",
+    source: "SPEC 4, Documents", state: "built", status: "needs-signoff",
+  },
   "why-title": {
     en: "reasons hospitals can check for themselves.",
     de: "Gründe, die Sie selbst prüfen können.",
